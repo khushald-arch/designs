@@ -4,16 +4,16 @@
 <style>
 /* Layout: stacked full-width bands (one per Zoho section); hero splits copy and a "task board" card */
 :root{
-  --bg:#F4F7F6; --surface:#FFFFFF; --ink:#0F1E1D; --muted:#4E615F; --line:#D8E2E0;
-  --brand:#0B3D3A; --brand-ink:#FFFFFF; --accent:#F26B3A; --accent-soft:#FDE7DD; --ok:#1F9D74;
+  --bg:#F5F7FC; --surface:#FFFFFF; --ink:#0E1630; --muted:#4F5B78; --line:#DCE3F0;
+  --brand:#0B1B3F; --brand-ink:#FFFFFF; --accent:#F5A623; --accent-soft:#FEF1DA; --blue:#2464E9; --blue-soft:#E4ECFD; --ok:#1F9D74;
   --display:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0A1514; --surface:#112220; --ink:#E7F0EE; --muted:#9DB2AF; --line:#21403C;
-  --brand:#0E4B47; --accent:#FF8357; --accent-soft:#3A221A; --ok:#3CC79A; color-scheme:dark}}
+  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
+  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0A1514; --surface:#112220; --ink:#E7F0EE; --muted:#9DB2AF; --line:#21403C;
-  --brand:#0E4B47; --accent:#FF8357; --accent-soft:#3A221A; --ok:#3CC79A; color-scheme:dark}
+  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
+  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
@@ -28,7 +28,18 @@ p{margin:0}
 .hero{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.2rem);padding-bottom:4.5rem}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
 .logo{font:800 1.5rem var(--display);letter-spacing:.01em}
-.logo span{color:var(--accent)}
+.logo img{height:34px;width:auto;display:block}
+.lg-white{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-color{display:none}:root:not([data-theme="light"]) .lg-white{display:block}}
+:root[data-theme="dark"] .lg-color{display:none}:root[data-theme="dark"] .lg-white{display:block}
+.on-dark .lg-color{display:none!important}.on-dark .lg-white{display:block!important}
+.board header img{height:20px}
+.contact-logo{height:40px;margin-top:1.8rem}
+.btn-accent{background:var(--accent);color:#0E1630}
+.svc .k,.steps div::before{color:var(--blue)}
+.steps div::before{background:var(--blue-soft)}
+.tag{background:var(--blue-soft);color:var(--blue)}
+
 .links{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.95rem}
 .links a{color:inherit;opacity:.85;text-decoration:none}
 .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
@@ -40,6 +51,7 @@ p{margin:0}
 .price b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
 
 .board{background:var(--surface);color:var(--ink);border-radius:12px;padding:1.3rem;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);display:grid;gap:.6rem}
+.board header .logo img{height:22px}
 .board header{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);padding-bottom:.4rem;border-bottom:1px solid var(--line)}
 .task{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
 .task:last-child{border:0}
@@ -87,8 +99,8 @@ input,select,textarea{font:inherit;font-weight:400;padding:.7rem .8rem;border:1p
 form .btn{border:0;width:100%}
 .ok{color:var(--muted);font-size:.88rem}
 
-footer.site{background:var(--ink);color:var(--bg);padding-block:2rem;font-size:.9rem}
-footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.85}
+footer.site{background:var(--brand);color:#fff;align-items:center;padding-block:2rem;font-size:.9rem}
+footer.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.85}
 
 @media (max-width:920px){.hero-grid,.split{grid-template-columns:1fr}.svc,.why-grid,.stat-row{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
 @media (max-width:540px){.svc,.why-grid,.stat-row,.f2{grid-template-columns:1fr}.links{display:none}}
@@ -97,7 +109,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 <header class="hero">
   <div class="wrap">
     <nav class="nav">
-      <div class="logo">accoance<span>.</span></div>
+      <div class="logo on-dark"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></div>
       <div class="links"><a href="#services">Services</a><a href="#why">Why Accoance</a><a href="#how">How it works</a></div>
       <a class="btn btn-ghost" href="#book">Book a consultation</a>
     </nav>
@@ -113,7 +125,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <p class="price">Dedicated assistants starting at <b>$9/hour</b></p>
       </div>
       <div class="board" aria-label="Example of a day's delegated tasks">
-        <header><b>Today · your assistant</b><span>Example</span></header>
+        <header><span class="logo"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></span><span>Today · Example</span></header>
         <div class="task done"><span class="dot"></span><span class="t">Clear inbox and flag 4 priority emails</span><span class="tag">Admin</span></div>
         <div class="task done"><span class="dot"></span><span class="t">Send 12 overdue invoice reminders</span><span class="tag">Accounts</span></div>
         <div class="task done"><span class="dot"></span><span class="t">Shortlist 8 candidates for ops role</span><span class="tag">Recruiting</span></div>
@@ -195,6 +207,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
           <div><span>Phone</span><b>+1 254 221 9998</b></div>
           <div><span>Hours</span><b>9 AM – 6 PM, Monday to Friday</b></div>
         </div>
+        <div class="logo contact-logo"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></div>
       </div>
       <form id="lead">
         <div class="f2">
@@ -216,7 +229,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 </main>
 
 <footer class="site">
-  <div class="wrap"><span>© 2026 Accoance · Accomplished Assistance</span><span>Bhilai, India · Serving US, UK, EU and APAC</span></div>
+  <div class="wrap"><span class="logo on-dark"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></span><span>© 2026 Accoance · Accomplished Assistance</span><span>Bhilai, India · Serving US, UK, EU and APAC</span></div>
 </footer>
 
 <script>

@@ -1,0 +1,224 @@
+<title>Accoance Virtual Assistants</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: stacked full-width bands (one per Zoho section); hero splits copy and a "task board" card */
+:root{
+  --bg:#F4F7F6; --surface:#FFFFFF; --ink:#0F1E1D; --muted:#4E615F; --line:#D8E2E0;
+  --brand:#0B3D3A; --brand-ink:#FFFFFF; --accent:#F26B3A; --accent-soft:#FDE7DD; --ok:#1F9D74;
+  --display:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1514; --surface:#112220; --ink:#E7F0EE; --muted:#9DB2AF; --line:#21403C;
+  --brand:#0E4B47; --accent:#FF8357; --accent-soft:#3A221A; --ok:#3CC79A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1514; --surface:#112220; --ink:#E7F0EE; --muted:#9DB2AF; --line:#21403C;
+  --brand:#0E4B47; --accent:#FF8357; --accent-soft:#3A221A; --ok:#3CC79A; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+p{margin:0}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-block;font:700 1rem var(--display);padding:.85rem 1.4rem;border-radius:8px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{border-color:currentColor;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.2rem);padding-bottom:4.5rem}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.logo{font:800 1.5rem var(--display);letter-spacing:.01em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.95rem}
+.links a{color:inherit;opacity:.85;text-decoration:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:800;margin-block:.9rem 1.2rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.15rem;opacity:.9;max-width:33em}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.price{margin-top:1.4rem;font-size:.95rem;opacity:.85}
+.price b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+
+.board{background:var(--surface);color:var(--ink);border-radius:12px;padding:1.3rem;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);display:grid;gap:.6rem}
+.board header{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.task:last-child{border:0}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ok);display:grid;place-items:center}
+.done .dot{background:var(--ok)}
+.done .dot::after{content:"";width:6px;height:3px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.done .t{color:var(--muted);text-decoration:line-through}
+.tag{font-size:.72rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.board footer{font-size:.82rem;color:var(--muted);padding-top:.3rem}
+
+section{padding-block:4.5rem}
+.head{display:grid;gap:.6rem;max-width:42rem;margin-bottom:2.5rem}
+.head p{color:var(--muted)}
+
+.stats{background:var(--surface);border-bottom:1px solid var(--line);padding-block:2.5rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat b{display:block;font:800 2.3rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.95rem}
+
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.svc article{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem;display:grid;gap:.5rem;align-content:start}
+.svc h3{font-size:1.05rem}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc .k{font:700 .75rem var(--display);color:var(--accent);letter-spacing:.08em}
+
+.why{background:var(--brand);color:var(--brand-ink)}
+.why .head p{color:inherit;opacity:.8}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.why-grid div{border-top:2px solid var(--accent);padding-top:1rem;display:grid;gap:.4rem}
+.why-grid p{opacity:.82;font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:s}
+.steps div{display:grid;gap:.4rem}
+.steps div::before{counter-increment:s;content:counter(s);font:800 1rem var(--display);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.steps p{color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+.contact{display:grid;gap:.8rem;margin-top:1.5rem}
+.contact div{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem;font-size:.95rem}
+.contact span{color:var(--muted)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.8rem;display:grid;gap:1rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.88rem}
+input,select,textarea{font:inherit;font-weight:400;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form .btn{border:0;width:100%}
+.ok{color:var(--muted);font-size:.88rem}
+
+footer.site{background:var(--ink);color:var(--bg);padding-block:2rem;font-size:.9rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.85}
+
+@media (max-width:920px){.hero-grid,.split{grid-template-columns:1fr}.svc,.why-grid,.stat-row{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:540px){.svc,.why-grid,.stat-row,.f2{grid-template-columns:1fr}.links{display:none}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo">accoance<span>.</span></div>
+      <div class="links"><a href="#services">Services</a><a href="#why">Why Accoance</a><a href="#how">How it works</a></div>
+      <a class="btn btn-ghost" href="#book">Book a consultation</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Delivering Accomplished Assistance</p>
+        <h1>Virtual assistance that <em>actually scales</em> your business.</h1>
+        <p class="lead">You didn't start your company to chase invoices and inboxes. Get a vetted, dedicated assistant for admin, accounts, recruiting, design and CRM work, and get your hours back.</p>
+        <div class="ctas">
+          <a class="btn btn-accent" href="#book">Book a free consultation</a>
+          <a class="btn btn-ghost" href="#services">See what you can delegate</a>
+        </div>
+        <p class="price">Dedicated assistants starting at <b>$9/hour</b></p>
+      </div>
+      <div class="board" aria-label="Example of a day's delegated tasks">
+        <header><b>Today · your assistant</b><span>Example</span></header>
+        <div class="task done"><span class="dot"></span><span class="t">Clear inbox and flag 4 priority emails</span><span class="tag">Admin</span></div>
+        <div class="task done"><span class="dot"></span><span class="t">Send 12 overdue invoice reminders</span><span class="tag">Accounts</span></div>
+        <div class="task done"><span class="dot"></span><span class="t">Shortlist 8 candidates for ops role</span><span class="tag">Recruiting</span></div>
+        <div class="task"><span class="dot"></span><span class="t">Design 3 LinkedIn posts for launch</span><span class="tag">Design</span></div>
+        <div class="task"><span class="dot"></span><span class="t">Clean up pipeline stages in Zoho CRM</span><span class="tag">CRM</span></div>
+        <footer>Dallas account team · Bhilai delivery HQ · IST and US hours</footer>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="stats" aria-label="Accoance in numbers">
+    <div class="wrap stat-row">
+      <div class="stat"><b>25+</b><span>Hours saved per client each month, on average</span></div>
+      <div class="stat"><b>60%</b><span>Average cost saving vs. a full-time in-house hire</span></div>
+      <div class="stat"><b>48h</b><span>Average time from sign-up to first task completed</span></div>
+      <div class="stat"><b>200+</b><span>Active client accounts across US, UK, EU and APAC</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Services</p>
+        <h2>Everything you can delegate, done for you</h2>
+        <p>Pick one specialist or combine several. Your assistant works only for you during the hours you book.</p>
+      </div>
+      <div class="svc">
+        <article><span class="k">ADMIN</span><h3>Administrative VA</h3><p>Emails, scheduling and the routine tasks that fill your day.</p></article>
+        <article><span class="k">FINANCE</span><h3>Accounting Assistant</h3><p>Record keeping, invoices and organized accounts.</p></article>
+        <article><span class="k">TALENT</span><h3>Recruitment VA</h3><p>Candidate sourcing and application management.</p></article>
+        <article><span class="k">CREATIVE</span><h3>Graphic Design</h3><p>Social media, branding and marketing materials.</p></article>
+        <article><span class="k">CRM</span><h3>CRM Migration &amp; Management</h3><p>Zoho and HubSpot setup, migration and upkeep.</p></article>
+        <article><span class="k">WEB</span><h3>Website Development</h3><p>Business websites built and maintained for you.</p></article>
+        <article><span class="k">HOSTING</span><h3>Web Hosting</h3><p>Reliable hosting managed by the same team.</p></article>
+        <article><span class="k">GROWTH</span><h3>Email &amp; LinkedIn</h3><p>Email marketing campaigns and LinkedIn management.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Why founders switch to Accoance</p>
+        <h2>Senior talent. Quietly competent. Built to last.</h2>
+        <p>60+ full-time specialists, trained in-house and managed by an account team in Dallas.</p>
+      </div>
+      <div class="why-grid">
+        <div><h3>Ownership over hours</h3><p>Your assistant owns outcomes, not just a timesheet.</p></div>
+        <div><h3>Trained, not freelanced</h3><p>Full-time staff, trained and supervised by us.</p></div>
+        <div><h3>Quietly secure</h3><p>Careful handling of your inbox, accounts and data.</p></div>
+        <div><h3>Swap within 48 hours</h3><p>Replace or scale your assistant with no penalties.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">How it works</p><h2>From first call to first task in about 48 hours</h2></div>
+      <div class="steps">
+        <div><h3>Book a consultation</h3><p>Tell us what's taking your time and which hours you need covered.</p></div>
+        <div><h3>Meet your assistant</h3><p>We match you with a vetted specialist for your tasks and time zone.</p></div>
+        <div><h3>Delegate and scale</h3><p>Hand off work from day one. Add hours or skills whenever you need.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <p class="eyebrow">Get started</p>
+          <h2>Book a free consultation</h2>
+          <p>Tell us a little about your business and we'll recommend the right assistant and hours.</p>
+        </div>
+        <div class="contact">
+          <div><span>Email</span><b>enquiries@accoance.com</b></div>
+          <div><span>Phone</span><b>+1 254 221 9998</b></div>
+          <div><span>Hours</span><b>9 AM – 6 PM, Monday to Friday</b></div>
+        </div>
+      </div>
+      <form id="lead">
+        <div class="f2">
+          <label for="name">Full name<input id="name" required placeholder="Jane Doe"></label>
+          <label for="company">Company<input id="company" required placeholder="Company Ltd"></label>
+        </div>
+        <div class="f2">
+          <label for="email">Work email<input id="email" type="email" required placeholder="you@company.com"></label>
+          <label for="phone">Phone<input id="phone" type="tel" placeholder="+1 000 000 0000"></label>
+        </div>
+        <label for="need">What do you need help with?<select id="need"><option>Administrative support</option><option>Accounting</option><option>Recruitment</option><option>Graphic design</option><option>CRM (Zoho / HubSpot)</option><option>Website or hosting</option><option>Email &amp; LinkedIn marketing</option><option>Not sure yet</option></select></label>
+        <label for="hours">Hours per week<select id="hours"><option>Under 10</option><option>10–20</option><option>20–40</option><option>Full time</option></select></label>
+        <label for="msg">Anything else?<textarea id="msg" rows="3" placeholder="Tasks, tools you use, time zone"></textarea></label>
+        <button class="btn btn-accent" type="submit">Book my consultation</button>
+        <p class="ok" id="ok">We reply within one working day.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><span>© 2026 Accoance · Accomplished Assistance</span><span>Dallas, USA · Bhilai, India</span></div>
+</footer>
+
+<script>
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. This mockup does not send data; connect the form to Zoho Forms or Zoho CRM.';});
+</script>

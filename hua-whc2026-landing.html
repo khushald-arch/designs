@@ -1,0 +1,200 @@
+<title>HUA at WHC 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: stacked full-width bands (one per Zoho section), content in a 1120px column */
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --ink:#141A3A; --muted:#55607E; --line:#DDE1EE;
+  --brand:#1F2A6B; --brand-ink:#FFFFFF; --accent:#E8A33D; --accent-soft:#FBEFD9;
+  --display:"Sora",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1230; --surface:#161B42; --ink:#ECEEF8; --muted:#A5ACC8; --line:#2A3163;
+  --brand:#2A3687; --brand-ink:#FFFFFF; --accent:#F0B65A; --accent-soft:#2E2A2A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1230; --surface:#161B42; --ink:#ECEEF8; --muted:#A5ACC8; --line:#2A3163;
+  --brand:#2A3687; --brand-ink:#FFFFFF; --accent:#F0B65A; --accent-soft:#2E2A2A; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+p{margin:0}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-block;font:700 1rem var(--display);padding:.85rem 1.4rem;border-radius:6px;text-decoration:none;border:2px solid transparent}
+.btn-accent{background:var(--accent);color:#141A3A}
+.btn-ghost{border-color:currentColor;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ph{background:var(--accent-soft);border-radius:3px;padding:0 .2em}
+.note{background:var(--accent);color:#141A3A;text-align:center;font-size:.85rem;padding-block:.4rem}
+
+/* Hero */
+.hero{background:var(--brand);color:var(--brand-ink);padding-block:1.2rem 4rem;
+  background-image:radial-gradient(circle at 85% 20%,rgba(232,163,61,.28),transparent 45%)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.logo{font:800 1.4rem var(--display);letter-spacing:.02em}
+.logo small{display:block;font:400 .75rem var(--body);opacity:.8;letter-spacing:.04em}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:.8rem 1.2rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.2rem;opacity:.9;max-width:34em}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.pass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:1.6rem;display:grid;gap:1rem}
+.pass .row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:.8rem}
+.pass .row:last-child{border:0;padding:0}
+.pass b{font-family:var(--display);font-size:1.15rem}
+.pass span{opacity:.75;font-size:.9rem}
+.pass .ph{background:rgba(232,163,61,.25)}
+
+/* Sections */
+section{padding-block:4.5rem}
+.head{display:grid;gap:.6rem;max-width:40rem;margin-bottom:2.5rem}
+.head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.5rem;display:grid;gap:.6rem;align-content:start}
+.card .ic{width:44px;height:44px;border-radius:8px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.card h3{font-size:1.1rem}
+.card p{color:var(--muted);font-size:.98rem}
+
+.stats{background:var(--surface);border-block:1px solid var(--line)}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat b{display:block;font:800 2.4rem var(--display);color:var(--brand);font-variant-numeric:tabular-nums}
+:root:not([data-theme="light"]) .stat b{color:var(--ink)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .stat b{color:var(--brand)}}
+.stat span{color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.agenda{display:grid;gap:0;border-top:1px solid var(--line)}
+.agenda div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.agenda time{font:700 .95rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.agenda p{color:var(--muted);font-size:.95rem}
+
+form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.8rem;display:grid;gap:1rem;box-shadow:0 12px 30px -18px rgba(20,26,58,.35)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+input,select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem}
+.checks label{display:flex;align-items:center;gap:.4rem;font-weight:400;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem}
+form .btn{border:0;cursor:pointer;width:100%}
+.ok{color:var(--muted);font-size:.9rem}
+
+footer{background:var(--brand);color:var(--brand-ink);padding-block:2rem;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.9}
+
+@media (max-width:900px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .cards,.stat-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.cards,.stat-row,.f2{grid-template-columns:1fr}.agenda div{grid-template-columns:1fr;gap:.2rem}}
+</style>
+
+<div class="note"><div class="wrap">Mockup for Zoho LandingPage · replace highlighted <span class="ph">[placeholders]</span> with verified HUA details</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo">HUA<small>hua.edu</small></div>
+      <a class="btn btn-ghost" href="#meet">Book a meeting</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">WHC 2026 · Exhibitor</p>
+        <h1>Your next hires, partners and leaders <em>start at HUA.</em></h1>
+        <p class="lead">Meet our team at WHC 2026 to talk graduate hiring, executive programs for your staff, and research you can put to work.</p>
+        <div class="ctas">
+          <a class="btn btn-accent" href="#meet">Book a 15-min meeting</a>
+          <a class="btn btn-ghost" href="#partner">See partnership options</a>
+        </div>
+      </div>
+      <aside class="pass" aria-label="Where to find us">
+        <div class="row"><span>Booth</span><b class="ph">[Hall B · #214]</b></div>
+        <div class="row"><span>Dates</span><b class="ph">[DD–DD Month 2026]</b></div>
+        <div class="row"><span>Venue</span><b class="ph">[Venue, City]</b></div>
+        <div class="row"><span>Booth gift</span><b>Scan your badge</b></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="partner">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Ways to work with HUA</p>
+        <h2>Four reasons to stop by the booth</h2>
+        <p>Each option has a named contact at HUA, so your first conversation can lead straight to a plan.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+          <h3>Hire graduates</h3><p>Early access to job-ready graduates and campus recruiting days.</p></article>
+        <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div>
+          <h3>Executive education</h3><p>Custom short courses and certificates built around your teams.</p></article>
+        <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div>
+          <h3>Research partnerships</h3><p>Joint projects, applied research and access to faculty expertise.</p></article>
+        <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+          <h3>Internships & projects</h3><p>Student teams on live business problems, supervised by faculty.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="HUA in numbers">
+    <div class="wrap stat-row">
+      <div class="stat"><b class="ph">[00,000]</b><span>Alumni in industry</span></div>
+      <div class="stat"><b class="ph">[000+]</b><span>Corporate partners</span></div>
+      <div class="stat"><b class="ph">[00]</b><span>Accredited programs</span></div>
+      <div class="stat"><b class="ph">[00%]</b><span>Graduates employed in 6 months</span></div>
+    </div>
+  </section>
+
+  <section id="meet">
+    <div class="wrap split">
+      <div>
+        <div class="head">
+          <p class="eyebrow">At the booth</p>
+          <h2>What's on at HUA during WHC 2026</h2>
+          <p>Drop in any time, or reserve a slot with the right person on our team.</p>
+        </div>
+        <div class="agenda">
+          <div><time class="ph">[Day 1 · 10:00]</time><div><b>Partnership briefing</b><p>15-minute overview for HR and L&amp;D leaders.</p></div></div>
+          <div><time class="ph">[Day 1 · 14:00]</time><div><b>Meet the Dean</b><p class="ph">[Name, title] on industry programs.</p></div></div>
+          <div><time class="ph">[Day 2 · 11:00]</time><div><b>Research showcase</b><p>Faculty present applied projects open to partners.</p></div></div>
+          <div><time class="ph">[Day 2 · 16:00]</time><div><b>Networking coffee</b><p>Informal meet-up with alumni and students.</p></div></div>
+        </div>
+      </div>
+
+      <form id="lead">
+        <h3>Book a meeting at WHC 2026</h3>
+        <div class="f2">
+          <label for="name">Full name<input id="name" required placeholder="Jane Doe"></label>
+          <label for="company">Company<input id="company" required placeholder="Company Ltd"></label>
+        </div>
+        <div class="f2">
+          <label for="email">Work email<input id="email" type="email" required placeholder="you@company.com"></label>
+          <label for="phone">Phone<input id="phone" type="tel" placeholder="+00 000 000 000"></label>
+        </div>
+        <label for="role">Your role<select id="role"><option>HR / Talent</option><option>Learning &amp; Development</option><option>R&amp;D / Innovation</option><option>Executive / Founder</option><option>Other</option></select></label>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:.5rem"><legend style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Interested in</legend>
+          <div class="checks">
+            <label><input id="i1" type="checkbox"> Hiring</label>
+            <label><input id="i2" type="checkbox"> Exec education</label>
+            <label><input id="i3" type="checkbox"> Research</label>
+            <label><input id="i4" type="checkbox"> Internships</label>
+          </div>
+        </fieldset>
+        <label for="slot">Preferred time<select id="slot"><option>Day 1 morning</option><option>Day 1 afternoon</option><option>Day 2 morning</option><option>Day 2 afternoon</option><option>Follow up after the event</option></select></label>
+        <button class="btn btn-accent" type="submit">Request meeting</button>
+        <p class="ok" id="ok">We confirm every request by email within one working day.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 HUA · hua.edu</span>
+    <span class="ph" style="background:rgba(232,163,61,.25)">[partnerships@hua.edu · +00 000 000 000]</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. This mockup does not send data; in Zoho, connect this to a Zoho Form or CRM.';});
+</script>

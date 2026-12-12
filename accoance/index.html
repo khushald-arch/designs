@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accoance — Let's Talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--card:#12161f;--line:#232a38;--txt:#e8ebf2;--mut:#9aa3b5;--gold:#F3A626;--gold2:#ffcf6e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(243,166,38,.12),transparent 60%);pointer-events:none;z-index:0}
+.wrap{max-width:1180px;margin:auto;padding:0 24px;position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--txt);text-decoration:none}
+.brand svg{width:44px;height:44px}
+.btn{display:inline-block;background:var(--gold);color:#111;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;transition:.2s;box-shadow:0 8px 30px rgba(243,166,38,.25)}
+.btn:hover{transform:translateY(-2px);background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:60px 0 80px}
+.tag{display:inline-block;color:var(--gold);border:1px solid rgba(243,166,38,.35);padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:20px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.08;font-weight:800;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;margin:22px 0 32px;max-width:540px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.logo-stage{display:grid;place-items:center;cursor:pointer}
+.logo-stage svg{width:100%;max-width:440px;filter:drop-shadow(0 0 40px rgba(243,166,38,.35));transition:transform .3s}
+#inf{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
+.head{transform-box:fill-box;transform-origin:center;animation:pop .6s 2s both, bob 3s 2.6s ease-in-out infinite}
+.head.r{animation-delay:2.2s,2.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.logo-stage.spin #inf{animation:draw 1.2s ease forwards;stroke-dashoffset:1400}
+section{padding:70px 0}
+h2{font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.sub{color:var(--mut);max-width:600px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+.card:hover{border-color:rgba(243,166,38,.5);transform:translateY(-4px)}
+.ic{width:44px;height:44px;border-radius:12px;background:rgba(243,166,38,.12);color:var(--gold);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px}
+.steps{counter-reset:s}.steps .card h3:before{counter-increment:s;content:"0" counter(s);color:var(--gold);margin-right:10px}
+.form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.form-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid var(--line)}
+.form-card iframe{width:100%;height:760px;border:0;display:block}
+.checks{list-style:none;margin-top:24px}.checks li{padding:8px 0 8px 32px;position:relative;color:var(--mut)}
+.checks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero,.form-wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.logo-stage{order:-1}.logo-stage svg{max-width:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#inf{stroke-dashoffset:0}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mark" viewBox="0 0 1000 620">
+ <circle class="head" cx="230" cy="90" r="80" fill="#F3A626"/>
+ <circle class="head r" cx="780" cy="90" r="80" fill="#F3A626"/>
+ <path id="inf" d="M480 330 C420 260 330 200 250 200 C140 200 60 300 60 400 C60 510 150 600 260 600 C360 600 430 520 500 410 C570 300 650 200 760 200 C870 200 950 290 950 400 C950 510 860 600 760 600 C670 600 590 530 530 460" fill="none" stroke="#F3A626" stroke-width="88" stroke-linecap="butt"/>
+</symbol></defs></svg>
+
+<div class="wrap">
+<nav>
+ <a class="brand" href="https://accoance.com"><svg><use href="#mark"/></svg>accoance</a>
+ <a class="btn" href="#contact">Get in touch</a>
+</nav>
+
+<header class="hero">
+ <div>
+  <span class="tag">Accoance Technologies</span>
+  <h1>Partners in growth, <span>infinitely</span> aligned.</h1>
+  <p class="lead">Tell us what you're building. Our team will get back to you with a clear plan — no fluff, no hard sell.</p>
+  <div class="cta"><a class="btn" href="#contact">Talk to our team →</a><a class="btn ghost" href="#how">How it works</a></div>
+ </div>
+ <div class="logo-stage" id="stage" title="Click me"><svg viewBox="0 0 1000 620"><use href="#mark"/></svg></div>
+</header>
+
+<section class="reveal">
+ <h2>Why teams choose Accoance</h2>
+ <p class="sub">A long-term partner, not a one-off vendor.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">⚡</div><h3>Fast response</h3><p>Share your requirements and hear back from a real person quickly.</p></div>
+  <div class="card"><div class="ic">🤝</div><h3>People first</h3><p>A dedicated point of contact who understands your business.</p></div>
+  <div class="card"><div class="ic">∞</div><h3>Built to last</h3><p>Solutions designed to scale with you, with ongoing support.</p></div>
+ </div>
+</section>
+
+<section id="how" class="reveal">
+ <h2>Three simple steps</h2>
+ <p class="sub">From first message to momentum.</p>
+ <div class="grid steps">
+  <div class="card"><h3>Reach out</h3><p>Fill in the short form below with your needs.</p></div>
+  <div class="card"><h3>Discovery call</h3><p>We understand your goals and constraints.</p></div>
+  <div class="card"><h3>Get your plan</h3><p>Receive a tailored proposal and timeline.</p></div>
+ </div>
+</section>
+
+<section id="contact" class="reveal">
+ <div class="form-wrap">
+  <div>
+   <span class="tag">Contact us</span>
+   <h2>Let's start the conversation.</h2>
+   <p class="sub">It takes under two minutes.</p>
+   <ul class="checks"><li>No obligation</li><li>Your details stay private</li><li>Response from our team, not a bot</li></ul>
+  </div>
+  <div class="form-card">
+   <iframe aria-label="Contact Us" src="https://forms.zoho.in/accoancetechnologiesprivateli1/form/ContactUs" loading="lazy"></iframe>
+  </div>
+ </div>
+</section>
+</div>
+<footer>© <span id="y"></span> Accoance Technologies Pvt. Ltd. · <a href="https://accoance.com" style="color:var(--gold)">accoance.com</a></footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
+ const s=document.querySelector('.logo-stage svg'),r=s.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
+ s.style.transform=`perspective(800px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+document.getElementById('stage').onclick=function(){const p=document.querySelectorAll('#inf, .head');p.forEach(n=>{n.style.animation='none';n.offsetWidth;n.style.animation=''})};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>

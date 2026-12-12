@@ -48,7 +48,13 @@
 #acc-lp .checks{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;max-width:640px}
 #acc-lp .checks li{padding:6px 0 6px 32px;position:relative;color:var(--txt);font-size:15px}
 #acc-lp .checks li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:rgba(245,158,11,.15);color:var(--gold);font-weight:800;font-size:13px;line-height:22px;text-align:center}
-#acc-lp .hq{display:flex;gap:14px;align-items:center;margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(15,27,48,.7);max-width:640px}
+#acc-lp .hq{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(15,27,48,.7);max-width:640px}
+#acc-lp .hq-top{display:flex;gap:14px;align-items:center}
+#acc-lp .vrow{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+#acc-lp .vmini{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;color:#e2e8f0;font-weight:600;font-size:13px;cursor:pointer;transition:.2s}
+#acc-lp .vmini:hover{border-color:var(--gold);background:rgba(245,158,11,.1)}
+#acc-lp .vmini img{width:46px;height:26px;object-fit:cover;border-radius:999px;display:block}
+#acc-lp .vmini i{font-style:normal;color:var(--gold);font-size:11px}
 #acc-lp .hq p{color:#e2e8f0;font-size:14.5px;font-style:italic}
 #acc-lp .hq span{display:block;color:var(--mut);font-size:12.5px;font-style:normal;margin-top:4px}
 #acc-lp .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;color:#111;background:linear-gradient(135deg,var(--gold),var(--blue2))}
@@ -139,6 +145,41 @@
 #acc-lp .who b{display:block;font-size:15px}
 #acc-lp .who span{color:var(--mut);font-size:13px}
 
+/* STPI credential */
+#acc-lp .gov{display:flex;align-items:center;gap:12px;padding:12px 26px;background:#f1f5ff;border-top:1px solid #dbe4ff;color:#1e293b;font-size:13px;line-height:1.4}
+#acc-lp .gov b{color:#0f172a}
+#acc-lp .gov-ic,#acc-fx .gov-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ff9933 0 33%,#ffffff 33% 66%,#138808 66%);box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
+#acc-lp .gov-ic svg,#acc-fx .gov-ic svg{width:20px;height:20px}
+#acc-lp .trust .stpi{color:#fff}
+#acc-lp .cred{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,64px);align-items:center}
+#acc-lp .cred-card{position:relative;border-radius:24px;padding:clamp(26px,3vw,40px);background:linear-gradient(160deg,#0f1f3d,#0b1830);border:1px solid var(--line);overflow:hidden}
+#acc-lp .cred-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#ff9933 0 33.3%,#ffffff 33.3% 66.6%,#138808 66.6%)}
+#acc-lp .cred-card .big{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+#acc-lp .cred-card .big .gov-ic{width:64px;height:64px;border-radius:16px}
+#acc-lp .cred-card .big .gov-ic svg{width:36px;height:36px}
+#acc-lp .cred-card h3{font-size:22px;line-height:1.25}
+#acc-lp .cred-card .k{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+#acc-lp .facts{display:grid;gap:0;border-top:1px solid var(--line)}
+#acc-lp .facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+#acc-lp .facts span{color:var(--mut)}#acc-lp .facts b{text-align:right;color:#fff}
+#acc-lp .cred ul.y2{margin:22px 0 26px;display:grid;gap:12px}
+#acc-lp .cred ul.y2 li{position:relative;padding-left:34px;color:#e2e8f0}
+#acc-lp .cred ul.y2 li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:rgba(245,158,11,.15);color:var(--gold);font-weight:800;font-size:13px;line-height:22px;text-align:center}
+
+/* video testimonials */
+#acc-lp .qt.vcard:before{display:none}
+#acc-lp .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;cursor:pointer;margin-bottom:18px;background:#000;border:0;padding:0}
+#acc-lp .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+#acc-lp .thumb:hover img{transform:scale(1.05)}
+#acc-lp .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(7,17,35,.05) 30%,rgba(7,17,35,.75))}
+#acc-lp .play span{width:66px;height:66px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(245,158,11,.25);transition:transform .2s}
+#acc-lp .thumb:hover .play span{transform:scale(1.08)}
+#acc-lp .play span:before{content:"";border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+#acc-lp .thumb .cap{position:absolute;left:14px;bottom:12px;right:14px;color:#fff;font-weight:700;font-size:13px;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#acc-lp .vlink{align-self:flex-start;margin-top:12px;background:rgba(37,99,235,.15);border:1px solid rgba(96,165,250,.35);color:var(--blue2);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+#acc-lp .vlink:hover{background:rgba(37,99,235,.3);color:#fff}
+#acc-lp .trust a{color:var(--gold);cursor:pointer}
+
 /* comparison table */
 #acc-lp .cmpw{margin-top:44px;overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--card)}
 #acc-lp .cmp{width:100%;min-width:760px;border-collapse:collapse;font-size:15px}
@@ -219,6 +260,18 @@
 #acc-fx .exit .btn{width:100%}
 #acc-fx .exit .no{display:block;width:100%;margin-top:10px;background:none;border:0;color:#64748b;font-size:13px;cursor:pointer}
 #acc-fx .exit .xx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:20px;color:#94a3b8;cursor:pointer}
+#acc-fx .vbox{position:fixed;inset:0;z-index:2147483002;background:rgba(3,8,20,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+#acc-fx .vbox.open{opacity:1;pointer-events:auto}
+#acc-fx .vin{width:min(1040px,100%);position:relative;transform:scale(.96);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#acc-fx .vbox.open .vin{transform:none}
+#acc-fx .vframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#acc-fx .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#acc-fx .vfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;color:#fff}
+#acc-fx .vfoot b{display:block;font:800 17px/1.3 Montserrat,sans-serif}
+#acc-fx .vfoot span{color:#94a3b8;font-size:14px}
+#acc-fx .vfoot .yt{color:#94a3b8;font-size:13px;margin-left:10px;text-decoration:underline}
+#acc-fx .vx{position:absolute;top:-48px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#acc-fx .vx:hover{background:rgba(255,255,255,.2)}
 html.acc-lock,html.acc-lock body{overflow:hidden!important}
 html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
 
@@ -227,7 +280,7 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
  #acc-lp .quotes{grid-template-columns:1fr}
 }
 @media(max-width:980px){
- #acc-lp .hxai,#acc-lp .calc,#acc-lp .offer{grid-template-columns:1fr}
+ #acc-lp .hxai,#acc-lp .calc,#acc-lp .offer,#acc-lp .cred{grid-template-columns:1fr}
  #acc-lp .hero{padding:28px 0 56px}
  #acc-lp .hero .wrap{display:flex;flex-direction:column;gap:0}
  #acc-lp .hero .wrap>div:first-child{display:contents}
@@ -242,6 +295,8 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
  #acc-lp .final{padding-bottom:110px}
  #acc-fx .edge{display:none}
  #acc-fx .exit{display:none}
+ #acc-fx .vfoot .btn{width:100%}
+ #acc-lp .vrow span.lbl-w{width:100%}
  #acc-fx .drawer .fh{padding:18px 60px 16px 20px}#acc-fx .drawer .fh h2{font-size:19px}#acc-fx .drawer .fh p{display:none}#acc-fx .x{top:14px;right:14px}
  #acc-fx .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;padding:10px 14px;background:rgba(7,17,35,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
  #acc-fx .mbar.on{transform:none}
@@ -270,8 +325,15 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
     <li>Flexible hours, professionally managed</li>
    </ul>
    <div class="hq">
-    <div class="av">SK</div>
-    <p>“Accoance has ramped up quickly to become an indispensable member of our team.”<span>Simon K., Effective Accounting, UK</span></p>
+    <div class="hq-top">
+     <div class="av">SK</div>
+     <p>“Accoance has ramped up quickly to become an indispensable member of our team.”<span>Simon K., Effective Accounting, UK</span></p>
+    </div>
+    <div class="vrow">
+     <span class="lbl-w">Watch client video stories:</span>
+     <button type="button" class="vmini acc-vid" data-yt="gtQ24wE7Jpc" data-title="Dr. Jai Bansal on working with Accoance" data-sub="VP Education, VHPA (USA)" data-from="hero-video"><img src="https://i.ytimg.com/vi/gtQ24wE7Jpc/mqdefault.jpg" alt="" loading="lazy"><i>▶</i> Dr. Jai Bansal</button>
+     <button type="button" class="vmini acc-vid" data-yt="vJcep3lkxc4" data-title="How Accoance supports Corrina Mckinnel" data-sub="Founder, Mckinnel Associates" data-from="hero-video"><img src="https://i.ytimg.com/vi/vJcep3lkxc4/mqdefault.jpg" alt="" loading="lazy"><i>▶</i> Corrina Mckinnel</button>
+    </div>
    </div>
    <div class="mini">
     <div><div class="num grad">$9/hr</div><span>starting rate</span></div>
@@ -314,13 +376,16 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
     <button type="button" class="skip acc-go" data-from="hero-skip">Prefer to skip? <u>Go straight to the form →</u></button>
     <div class="safe"><span>🔒 Confidential</span><span>✓ Free</span><span>✓ No obligation</span></div>
    </div>
+   <div class="gov"><span class="gov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3 3 8h18z"/></svg></span><span>Operating from <b>Software Technology Parks of India (STPI), Bhilai</b> · Ministry of Electronics &amp; IT, Govt. of India</span></div>
   </div>
  </div>
 </section>
 
 <!-- 2. TRUST BAR -->
 <div class="trust"><div class="wrap">
+ <span class="stpi"><i>🏛</i> Operating from STPI, Govt. of India</span>
  <span><i>★</i> Trusted by founders, accounting firms &amp; consultancies</span>
+ <span><i>▶</i> <a href="#acc-stories" id="acc-to-stories">Watch client video stories</a></span>
  <span><i>✓</i> QuickBooks &amp; Xero certified advisors</span>
  <span><i>✓</i> NDAs as standard</span>
  <span><i>✓</i> Dedicated delivery manager</span>
@@ -355,11 +420,11 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
    <p class="sub">Hire one specialist or build a pod. Every assistant is vetted, dedicated to you and backed by a delivery manager. Click a service to get started.</p>
   </div>
   <div class="grid reveal">
-   <div class="card svc acc-go" role="button" tabindex="0" data-label="Admin &amp; scheduling" data-dd="Administrative VA" data-from="svc"><div class="ic">📅</div><h3>Executive &amp; Admin VA</h3><p>Inbox, calendar, scheduling and the routine tasks that eat your day.</p><span class="go-l">Delegate this →</span></div>
-   <div class="card svc acc-go" role="button" tabindex="0" data-label="Accounting &amp; bookkeeping" data-dd="Accounting Assitance" data-from="svc"><div class="ic">📒</div><h3>Accounting Assistant</h3><p>QuickBooks / Xero certified support for records, invoices and up-to-date books.</p><span class="go-l">Delegate this →</span></div>
-   <div class="card svc acc-go" role="button" tabindex="0" data-label="Recruitment" data-dd="Recruitment Support" data-from="svc"><div class="ic">🧲</div><h3>Recruitment VA</h3><p>LinkedIn sourcing, screening and coordination through to final interviews.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Admin &amp; scheduling" data-dd="Administrative VA" data-from="svc"><div class="ic">📅</div><h3>Executive &amp; Admin VA</h3><p>Inbox, calendar, scheduling and the routine tasks that eat your day.</p><button type="button" class="vlink acc-vid" data-yt="5r6CAvHCNhA" data-title="Virtual administrative support" data-sub="Accoance service overview" data-label="Admin &amp; scheduling" data-dd="Administrative VA" data-cta="Delegate my admin" data-from="svc-video">▶ Watch video</button><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Accounting &amp; bookkeeping" data-dd="Accounting Assitance" data-from="svc"><div class="ic">📒</div><h3>Accounting Assistant</h3><p>QuickBooks / Xero certified support for records, invoices and up-to-date books.</p><button type="button" class="vlink acc-vid" data-yt="T00abSJgNbA" data-title="Bookkeeping assistance" data-sub="Accoance service overview" data-label="Accounting &amp; bookkeeping" data-dd="Accounting Assitance" data-cta="Delegate my bookkeeping" data-from="svc-video">▶ Watch video</button><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Recruitment" data-dd="Recruitment Support" data-from="svc"><div class="ic">🧲</div><h3>Recruitment VA</h3><p>LinkedIn sourcing, screening and coordination through to final interviews.</p><button type="button" class="vlink acc-vid" data-yt="TJh1sw9UgJc" data-title="Recruitment virtual assistance" data-sub="Accoance service overview" data-label="Recruitment" data-dd="Recruitment Support" data-cta="Delegate my hiring" data-from="svc-video">▶ Watch video</button><span class="go-l">Delegate this →</span></div>
    <div class="card svc acc-go" role="button" tabindex="0" data-label="Real estate support" data-dd="Administrative VA" data-from="svc"><div class="ic">🏠</div><h3>Real Estate VA</h3><p>Paperwork, listing admin and client follow-ups, handled for you.</p><span class="go-l">Delegate this →</span></div>
-   <div class="card svc acc-go" role="button" tabindex="0" data-label="CRM &amp; operations" data-dd="CRM Migration &amp; Management" data-from="svc"><div class="ic">🔗</div><h3>CRM Migration</h3><p>Zoho and HubSpot setup, migration and day-to-day management.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="CRM &amp; operations" data-dd="CRM Migration &amp; Management" data-from="svc"><div class="ic">🔗</div><h3>CRM Migration</h3><p>Zoho and HubSpot setup, migration and day-to-day management.</p><button type="button" class="vlink acc-vid" data-yt="vylUkac-cYE" data-title="CRM support" data-sub="Accoance service overview" data-label="CRM &amp; operations" data-dd="CRM Migration &amp; Management" data-cta="Delegate my CRM work" data-from="svc-video">▶ Watch video</button><span class="go-l">Delegate this →</span></div>
    <div class="card svc acc-go" role="button" tabindex="0" data-label="Marketing &amp; LinkedIn" data-dd="Email Marketing &amp; LinkedIn Management" data-from="svc"><div class="ic">✉️</div><h3>Email &amp; LinkedIn</h3><p>Campaigns and profile management that keep your pipeline warm.</p><span class="go-l">Delegate this →</span></div>
    <div class="card svc acc-go" role="button" tabindex="0" data-label="Graphic design" data-dd="Graphic Design" data-from="svc"><div class="ic">🎨</div><h3>Graphic Design</h3><p>Social media, branding and marketing materials on demand.</p><span class="go-l">Delegate this →</span></div>
    <div class="card svc acc-go" role="button" tabindex="0" data-label="Web &amp; hosting" data-dd="Web Development" data-from="svc"><div class="ic">🌐</div><h3>Web &amp; Hosting</h3><p>Easy-to-navigate websites with secure, reliable hosting.</p><span class="go-l">Delegate this →</span></div>
@@ -399,19 +464,59 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
 </section>
 
 <!-- 6. TESTIMONIALS -->
-<section class="sec alt">
+<section class="sec alt" id="acc-stories">
  <div class="wrap">
   <div class="center reveal">
    <div class="eyebrow">Client stories</div>
-   <h2>What clients say about <span class="grad">working with Accoance</span></h2>
+   <h2>Don't take our word for it. <span class="grad">Hear it from clients.</span></h2>
+   <p class="sub">Real clients, in their own words, on what changed after handing work to Accoance.</p>
   </div>
   <div class="quotes reveal">
+   <div class="card qt vcard">
+    <button type="button" class="thumb acc-vid" data-yt="gtQ24wE7Jpc" data-title="Dr. Jai Bansal on working with Accoance" data-sub="VP Education, VHPA (USA)" data-from="story-video" aria-label="Play video testimonial from Dr. Jai Bansal">
+     <img src="https://i.ytimg.com/vi/gtQ24wE7Jpc/maxresdefault.jpg" alt="Dr. Jai Bansal video testimonial" loading="lazy">
+     <span class="play"><span></span></span><span class="cap">▶ Watch Dr. Jai's story</span>
+    </button>
+    <p>“I was very happy with their professionalism, dedication and support for the entire event. I would have no hesitation in recommending Accoance Technologies for any project requiring close attention to details.”</p>
+    <div class="who"><div class="av">JB</div><div><b>Dr. Jai Bansal</b><span>VP Education, VHPA (USA)</span></div></div>
+   </div>
+   <div class="card qt vcard">
+    <button type="button" class="thumb acc-vid" data-yt="vJcep3lkxc4" data-title="How Accoance supports Corrina Mckinnel" data-sub="Founder, Mckinnel Associates" data-from="story-video" aria-label="Play video testimonial from Corrina Mckinnel">
+     <img src="https://i.ytimg.com/vi/vJcep3lkxc4/maxresdefault.jpg" alt="Corrina Mckinnel video testimonial" loading="lazy">
+     <span class="play"><span></span></span><span class="cap">▶ Watch Corrina's story</span>
+    </button>
+    <p>“The service was efficient and quick. I would most certainly be utilizing their services again when needed.”</p>
+    <div class="who"><div class="av">CM</div><div><b>Corrina Mckinnel</b><span>Founder, Mckinnel Associates</span></div></div>
+   </div>
    <div class="card qt"><p>Accoance has ramped up quickly to become an indispensable member of our team. They are fast to respond, learns quickly, and adapts at lightning speed to the needs of our company. They're seamlessly integrated into our team and magically taken on lots of responsibilities, which has freed up our time to tackle other priorities that we were not able to get.</p>
     <div class="who"><div class="av">SK</div><div><b>Simon K.</b><span>Effective Accounting, UK</span></div></div></div>
-   <div class="card qt"><p>Accoance Technologies was hired to provide support in all matters pertaining to the conference – preparation and distribution of marketing material, relationship management and coordination with the speakers and other critical matters. I was very happy with their professionalism, dedication and support for the entire event.</p>
-    <div class="who"><div class="av">JB</div><div><b>Dr. Jai Bansal</b><span>VP Education and Board Member</span></div></div></div>
-   <div class="card qt"><p>I sought the services of Khushal and his team to assist with some market mapping and contact generation which helped with the high workload I currently have. The service was efficient and quick. I would most certainly be utilizing their services again when needed.</p>
-    <div class="who"><div class="av">CM</div><div><b>Corrina Mckinnel</b><span>Founder, Mckinnel Associates</span></div></div></div>
+  </div>
+  <div class="bridge reveal"><a class="btn acc-go" href="#get" data-from="stories">Get the Same Support <span class="arr">→</span></a></div>
+ </div>
+</section>
+
+<!-- 6b. CREDIBILITY: STPI -->
+<section class="sec">
+ <div class="wrap cred">
+  <div class="cred-card reveal">
+   <div class="big"><span class="gov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3 3 8h18z"/></svg></span><div><div class="k">Where we work from</div><h3>Software Technology Parks of India, Bhilai</h3></div></div>
+   <div class="facts">
+    <div><span>Company</span><b>Accoance Technologies Pvt. Ltd.</b></div>
+    <div><span>Facility</span><b>STPI Bhilai, Chhattisgarh</b></div>
+    <div><span>STPI is under</span><b>Ministry of Electronics &amp; IT, Govt. of India</b></div>
+    <div><span>Coverage</span><b>IST &amp; US time zones</b></div>
+   </div>
+  </div>
+  <div class="reveal">
+   <div class="eyebrow">A company you can verify</div>
+   <h2>Run from a <span class="grad">Government of India</span> technology park</h2>
+   <p class="sub">Accoance isn't a freelancer marketplace or an anonymous agency. We're a registered Indian company operating from Software Technology Parks of India (STPI), the technology-park body of the Ministry of Electronics &amp; IT.</p>
+   <ul class="y2">
+    <li>A registered private limited company with a physical office, not a gig platform</li>
+    <li>A dedicated, managed team, with a delivery manager accountable for your work</li>
+    <li>NDAs as standard, role-based access and encrypted file sharing</li>
+   </ul>
+   <a class="btn acc-go" href="#get" data-from="stpi">Find My Virtual Assistant <span class="arr">→</span></a>
   </div>
  </div>
 </section>
@@ -433,6 +538,7 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
      <tr><td>Commitment</td><td>Employment contract</td><td>Per project</td><td class="us">No long contracts, pause anytime</td></tr>
      <tr><td>Oversight</td><td>You manage</td><td>You manage</td><td class="us">Dedicated delivery manager and weekly review</td></tr>
      <tr><td>If it's not working</td><td>Start recruiting again</td><td>Start searching again</td><td class="us">Replaced within 48 hrs, no penalties</td></tr>
+     <tr><td>Who you're dealing with</td><td>Your own employee</td><td>An individual you found online</td><td class="us">A registered company operating from STPI, Govt. of India</td></tr>
      <tr><td>Data security</td><td>Your own policies</td><td>Varies by person</td><td class="us">NDAs, role-based access, encrypted sharing</td></tr>
     </tbody>
    </table>
@@ -502,6 +608,7 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
   <div class="center reveal"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div>
   <div class="faq reveal">
    <details open><summary>Will I work with a real person or an AI?</summary><p>A real, dedicated person. Your assistant uses AI tools to work faster, but a person does your work, communicates with you and makes the judgment calls.</p></details>
+   <details><summary>Who is Accoance?</summary><p>Accoance Technologies Private Limited is a virtual assistant and back-office support company. We operate from Software Technology Parks of India (STPI), Bhilai. STPI is a technology-park organisation under the Ministry of Electronics &amp; IT, Government of India.</p></details>
    <details><summary>How quickly can I get started?</summary><p>Most clients are matched within 24 hours and fully onboarded inside 48 hours.</p></details>
    <details><summary>How much does it cost?</summary><p>Assistants start at $9/hour. You pay for the hours you use, and can add hours, swap roles or pause when you need to.</p></details>
    <details><summary>Am I locked into a contract?</summary><p>No. There are no long contracts and no penalties.</p></details>
@@ -540,7 +647,7 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
    <div class="loader" id="acc-loader"><div class="spin"></div>Loading form…</div>
    <iframe id="acc-zform" title="Find your virtual assistant – Accoance"></iframe>
   </div>
-  <div class="ff"><span>🔒 Your details stay private</span><span>Prefer to talk? <a href="tel:+12542219998">+1 254 221 9998</a></span></div>
+  <div class="ff"><span>🔒 Your details stay private · 🏛 Operating from STPI, Govt. of India</span><span>Prefer to talk? <a href="tel:+12542219998">+1 254 221 9998</a></span></div>
  </aside>
  <div class="exit" id="acc-exit" role="dialog" aria-label="Free savings proposal">
   <button class="xx" type="button" aria-label="Close">×</button>
@@ -549,6 +656,13 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
   <p>See what you could hand off and save. Free, no obligation.</p>
   <a class="btn acc-go" href="#get" data-from="exit">Get My Free Proposal <span class="arr">→</span></a>
   <button class="no" type="button">No thanks</button>
+ </div>
+ <div class="vbox" id="acc-vbox" role="dialog" aria-modal="true" aria-labelledby="acc-vt" aria-hidden="true">
+  <div class="vin">
+   <button class="vx" id="acc-vx" type="button" aria-label="Close video">×</button>
+   <div class="vframe"><iframe id="acc-vif" title="Accoance video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+   <div class="vfoot"><div><b id="acc-vt"></b><span id="acc-vs"></span><a class="yt" id="acc-vyt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a></div><button class="btn" id="acc-vcta" type="button">Find My Virtual Assistant <span class="arr">→</span></button></div>
+  </div>
  </div>
  <div class="mbar" id="acc-mbar"><a class="btn acc-go" href="#get" data-from="mbar">Find My Virtual Assistant <span class="arr">→</span></a></div>
 </div>
@@ -623,15 +737,41 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
   openForm(el.dataset.from||'cta')}}
  document.querySelectorAll('.acc-go').forEach(function(el){
   el.addEventListener('click',goHandler(el));
-  if(el.getAttribute('role')==='button')el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){goHandler(el)(e)}});
+  if(el.getAttribute('role')==='button')el.addEventListener('keydown',function(e){if(e.target===el&&(e.key==='Enter'||e.key===' ')){goHandler(el)(e)}});
  });
  dx.addEventListener('click',closeForm);scrim.addEventListener('click',closeForm);
  addEventListener('keydown',function(e){
+  if(vbox.classList.contains('open')){if(e.key==='Escape')closeVideo();return}
   if(!drawer.classList.contains('open'))return;
   if(e.key==='Escape')closeForm();
   if(e.key==='Tab'){var f=drawer.querySelectorAll('button,a,iframe'),a=f[0],z=f[f.length-1];
    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  });
+ /* ---------- video lightbox (YouTube, privacy-enhanced mode) ---------- */
+ var vbox=$('acc-vbox'),vif=$('acc-vif'),vctx=null,vLast=null;
+ function openVideo(el){
+  vctx={label:el.dataset.label||'',dd:el.dataset.dd};vLast=document.activeElement;opened=true;hideExit();
+  vif.setAttribute('src','https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1');
+  $('acc-vt').textContent=el.dataset.title||'';$('acc-vyt').href='https://www.youtube.com/watch?v='+el.dataset.yt;$('acc-vs').textContent=el.dataset.sub||'';
+  $('acc-vcta').innerHTML=(el.dataset.cta||'Find My Virtual Assistant')+' <span class="arr">→</span>';
+  vbox.classList.add('open');vbox.setAttribute('aria-hidden','false');document.documentElement.classList.add('acc-lock');
+  setTimeout(function(){$('acc-vx').focus({preventScroll:true})},reduce?0:300);
+  track('acc_video_open',{video:el.dataset.yt,title:el.dataset.title||'',cta:el.dataset.from||''});
+ }
+ function closeVideo(keepLock){
+  vbox.classList.remove('open');vbox.setAttribute('aria-hidden','true');vif.removeAttribute('src');
+  if(!keepLock&&!drawer.classList.contains('open'))document.documentElement.classList.remove('acc-lock');
+  if(!keepLock&&vLast&&vLast.focus)vLast.focus({preventScroll:true});
+ }
+ document.querySelectorAll('.acc-vid').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openVideo(el)})});
+ $('acc-vx').addEventListener('click',function(){closeVideo()});
+ vbox.addEventListener('click',function(e){if(e.target===vbox)closeVideo()});
+ $('acc-vcta').addEventListener('click',function(){
+  if(vctx&&vctx.label){sel.service=vctx.label;sel.dd=vctx.dd||''}
+  closeVideo(true);openForm('video-cta');
+ });
+ $('acc-to-stories').addEventListener('click',function(e){e.preventDefault();$('acc-stories').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+
  /* ...#get in the URL opens the form straight away (for ads and emails) */
  if(location.hash==='#get')openForm('deeplink');
  /* warm the form up in the background so it appears instantly */

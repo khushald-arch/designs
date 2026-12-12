@@ -3,7 +3,7 @@
   Paste this whole file into a full-width Code / Embed element on the page.
   The site's own header and footer stay as they are.
   Everything is scoped under #acc-lp / #acc-fx so it cannot affect the rest of the site.
-  Form URL: set FORM_URL in the script at the bottom.
+  Settings (form URL, extra Zoho fields): see CFG at the top of the script below.
 ============================================================= -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
@@ -14,67 +14,134 @@
 #acc-lp{position:relative;width:100%;background:var(--bg);overflow-x:clip}
 :is(#acc-lp,#acc-fx) a{color:inherit;text-decoration:none}
 :is(#acc-lp,#acc-fx) :is(h1,h2,h3){font-family:Montserrat,sans-serif;color:inherit;font-weight:800}
-:is(#acc-lp,#acc-fx) ul,:is(#acc-lp,#acc-fx) ol{list-style:none}
+:is(#acc-lp,#acc-fx) :is(ul,ol){list-style:none}
 :is(#acc-lp,#acc-fx) b{font-weight:700}
+:is(#acc-lp,#acc-fx) button{font-family:inherit}
 
 #acc-lp .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);position:relative}
-:is(#acc-lp,#acc-fx) .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#111;font-weight:700;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font-size:16px;line-height:1.3;transition:.2s;box-shadow:0 10px 30px rgba(245,158,11,.3)}
+:is(#acc-lp,#acc-fx) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#111;font-weight:700;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font-size:16px;line-height:1.3;transition:.2s;box-shadow:0 10px 30px rgba(245,158,11,.3);text-align:center}
 :is(#acc-lp,#acc-fx) .btn:hover{transform:translateY(-2px);background:var(--gold2);color:#111}
+:is(#acc-lp,#acc-fx) .btn .arr{transition:transform .2s}:is(#acc-lp,#acc-fx) .btn:hover .arr{transform:translateX(4px)}
 :is(#acc-lp,#acc-fx) .grad{background:linear-gradient(90deg,var(--gold),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
-#acc-lp .tag{display:inline-flex;align-items:center;gap:8px;color:var(--blue2);border:1px solid rgba(96,165,250,.35);background:rgba(37,99,235,.1);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
-#acc-lp .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:acc-ping 1.8s infinite}
+#acc-lp .tag{display:inline-flex;align-items:center;gap:8px;color:var(--blue2);border:1px solid rgba(96,165,250,.35);background:rgba(37,99,235,.1);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+#acc-lp .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:acc-ping 1.8s infinite;flex:none}
 @keyframes acc-ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+#acc-lp .micro{color:var(--mut);font-size:13px;margin-top:10px}
 
-/* hero */
-#acc-lp .hero{position:relative;overflow:hidden;padding:64px 0 80px}
+/* ---------- hero ---------- */
+#acc-lp .hero{position:relative;overflow:hidden;padding:60px 0 72px}
 #acc-lp .net{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
 #acc-lp .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(800px 450px at 18% 20%,rgba(37,99,235,.22),transparent 70%),radial-gradient(600px 450px at 92% 85%,rgba(245,158,11,.12),transparent 70%);pointer-events:none;z-index:0}
-#acc-lp .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:start;z-index:1}
-#acc-lp h1{font-size:clamp(36px,4.4vw,62px);line-height:1.08;letter-spacing:-1.5px;margin:18px 0}
-#acc-lp .lead{color:#cbd5e1;font-size:18px;max-width:600px}
-#acc-lp .checks{margin:22px 0}
-#acc-lp .checks li{padding:6px 0 6px 34px;position:relative;color:var(--txt)}
+#acc-lp .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center;z-index:1}
+#acc-lp h1{font-size:clamp(38px,4.1vw,58px);line-height:1.05;letter-spacing:-1.8px;margin:18px 0}
+#acc-lp .lead{color:#cbd5e1;font-size:19px;max-width:600px}
+#acc-lp .lead b{color:#fff}
+#acc-lp .checks{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;max-width:640px}
+#acc-lp .checks li{padding:6px 0 6px 32px;position:relative;color:var(--txt);font-size:15px}
 #acc-lp .checks li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:rgba(245,158,11,.15);color:var(--gold);font-weight:800;font-size:13px;line-height:22px;text-align:center}
-#acc-lp .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-#acc-lp .num{font:800 30px/1 Montserrat,sans-serif}
+#acc-lp .hq{display:flex;gap:14px;align-items:center;margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(15,27,48,.7);max-width:640px}
+#acc-lp .hq p{color:#e2e8f0;font-size:14.5px;font-style:italic}
+#acc-lp .hq span{display:block;color:var(--mut);font-size:12.5px;font-style:normal;margin-top:4px}
+#acc-lp .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;color:#111;background:linear-gradient(135deg,var(--gold),var(--blue2))}
+#acc-lp .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);max-width:640px}
+#acc-lp .num{font:800 28px/1 Montserrat,sans-serif}
 #acc-lp .mini span{display:block;color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.4}
 
-/* hero card + drawer shared */
+/* pre-qualifier card */
+#acc-lp .form-card{background:#fff;color:#0f172a;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);position:relative}
 :is(#acc-lp,#acc-fx) .fh{background:linear-gradient(135deg,#0f172a,#13264a);color:#fff;padding:22px 26px}
 :is(#acc-lp,#acc-fx) .fh h2{font-size:22px;line-height:1.25;margin:0 0 4px;letter-spacing:-.3px;color:#fff}
 :is(#acc-lp,#acc-fx) .fh p{color:#cbd5e1;font-size:14px}
-:is(#acc-lp,#acc-fx) .pill{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+:is(#acc-lp,#acc-fx) .pill{display:inline-block;background:var(--gold);color:#111;font-weight:800;font-size:11.5px;letter-spacing:.6px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
 :is(#acc-lp,#acc-fx) .ff{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 26px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0;background:#f8fafc}
 :is(#acc-lp,#acc-fx) .ff a{color:var(--blue);font-weight:600}
-#acc-lp .form-card{background:#fff;color:#0f172a;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);position:relative}
-#acc-lp .fb{padding:24px 26px 26px}
-#acc-lp .next{counter-reset:n;margin-bottom:22px}
-#acc-lp .next li{counter-increment:n;position:relative;padding:10px 0 10px 46px;color:#475569;font-size:14.5px;border-bottom:1px dashed #e2e8f0}
-#acc-lp .next li:last-child{border:0}
-#acc-lp .next li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f97316);color:#111;font:800 14px/30px Montserrat,sans-serif;text-align:center}
-#acc-lp .next b{display:block;color:#0f172a;font-size:15.5px}
-#acc-lp .btn.big{width:100%;justify-content:center;font-size:17px;padding:17px 24px}
-#acc-lp .btn.big .arr{transition:transform .2s}#acc-lp .btn.big:hover .arr{transform:translateX(4px)}
-#acc-lp .small{text-align:center;color:#64748b;font-size:13px;margin-top:12px}
+#acc-lp .prog{height:5px;background:#e2e8f0}
+#acc-lp .prog i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--gold),#f97316);transition:width .4s}
+#acc-lp .pq{padding:22px 26px 24px}
+#acc-lp .stepn{font-size:12px;font-weight:700;color:#64748b;letter-spacing:.6px;text-transform:uppercase;display:flex;justify-content:space-between}
+#acc-lp .stepn button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+#acc-lp .q{font:800 19px/1.3 Montserrat,sans-serif;color:#0f172a;margin:8px 0 14px}
+#acc-lp .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#acc-lp .chip-o{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;color:#0f172a;cursor:pointer;transition:.15s;line-height:1.3}
+#acc-lp .chip-o:hover{border-color:var(--gold);background:#fffbeb;transform:translateY(-1px)}
+#acc-lp .chip-o.on{border-color:var(--gold);background:#fef3c7}
+#acc-lp .chip-o .e{font-size:18px;flex:none}
+#acc-lp .pane{display:none}#acc-lp .pane.on{display:block;animation:acc-in .35s ease}
+@keyframes acc-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+#acc-lp .skip{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:#475569;cursor:pointer;background:none;border:0;width:100%}
+#acc-lp .skip u{color:var(--blue);text-decoration:none;font-weight:600}
+#acc-lp .safe{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:#64748b}
 
-/* tools strip */
-#acc-lp .tools{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
-#acc-lp .tools .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
-#acc-lp .chip{border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:#cbd5e1;font-weight:600;background:rgba(255,255,255,.02)}
+/* ---------- trust bar ---------- */
+#acc-lp .trust{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#081429}
+#acc-lp .trust .wrap{display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;color:#cbd5e1;font-size:14px;font-weight:600}
+#acc-lp .trust span{display:inline-flex;align-items:center;gap:8px}
+#acc-lp .trust i{font-style:normal;color:var(--gold)}
 
-/* sections */
+/* ---------- sections ---------- */
 #acc-lp .sec{padding:clamp(64px,8vw,100px) 0}
 #acc-lp .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #acc-lp .eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
 #acc-lp h2{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.8px;line-height:1.15;margin:10px 0 14px}
-#acc-lp .sub{color:var(--mut);max-width:640px;font-size:17px}
+#acc-lp .sub{color:var(--mut);max-width:680px;font-size:17px}
 #acc-lp .center{text-align:center}#acc-lp .center .sub{margin:0 auto}
 #acc-lp .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
-#acc-lp .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+#acc-lp .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s;position:relative}
 #acc-lp .card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 20px 40px rgba(37,99,235,.15)}
 #acc-lp .ic{width:46px;height:46px;border-radius:12px;background:rgba(37,99,235,.15);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
 #acc-lp .card h3{font-size:17px;line-height:1.3;margin-bottom:6px}
 #acc-lp .card p{color:var(--mut);font-size:14.5px}
+#acc-lp .bridge{margin:36px auto 0;text-align:center;font-size:18px;color:#e2e8f0;max-width:760px}
+#acc-lp .bridge .btn{margin-top:18px}
+
+/* pain */
+#acc-lp .pain .card{border-left:3px solid #f87171}
+#acc-lp .pain .card:hover{border-color:var(--line);border-left-color:var(--gold)}
+
+/* services: whole card is a CTA */
+#acc-lp .svc{cursor:pointer;display:flex;flex-direction:column}
+#acc-lp .svc .go-l{margin-top:auto;padding-top:14px;color:var(--gold);font-weight:700;font-size:14px;opacity:.85;transition:.2s}
+#acc-lp .svc:hover .go-l{opacity:1;letter-spacing:.2px}
+
+/* calculator */
+#acc-lp .calc{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:44px}
+#acc-lp .calc .in{padding:clamp(24px,3vw,40px)}
+#acc-lp .calc .out{padding:clamp(24px,3vw,40px);background:linear-gradient(160deg,rgba(37,99,235,.25),rgba(245,158,11,.12));display:flex;flex-direction:column;justify-content:center}
+#acc-lp .field{margin-bottom:28px}
+#acc-lp .field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:10px;color:var(--txt);font-size:15px}
+#acc-lp .field label b{color:var(--gold);font-family:Montserrat,sans-serif;white-space:nowrap}
+#acc-lp input[type=range]{width:100%;accent-color:var(--gold);height:6px;background:transparent;border:0;box-shadow:none}
+#acc-lp .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(148,163,184,.25);color:#cbd5e1;margin:0}
+#acc-lp .bars{margin-top:20px;display:grid;gap:10px}
+#acc-lp .bar{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+#acc-lp .bar div{height:12px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+#acc-lp .bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+#acc-lp .bar.a i{background:#f87171}#acc-lp .bar.b i{background:linear-gradient(90deg,var(--gold),var(--blue2))}
+#acc-lp .save{font:800 clamp(40px,5vw,64px)/1 Montserrat,sans-serif;margin:14px 0 6px}
+#acc-lp .pct{display:inline-block;margin-top:12px;background:rgba(34,197,94,.15);color:#4ade80;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;align-self:flex-start}
+#acc-lp .note{color:var(--mut);font-size:12px;margin-top:14px}
+
+/* testimonials */
+#acc-lp .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+#acc-lp .qt{display:flex;flex-direction:column}
+#acc-lp .qt:before{content:"“";font:800 64px/0.6 Montserrat,sans-serif;color:var(--gold);display:block;height:30px}
+#acc-lp .qt p{color:#e2e8f0;font-size:15px;flex:1}
+#acc-lp .who{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#acc-lp .who b{display:block;font-size:15px}
+#acc-lp .who span{color:var(--mut);font-size:13px}
+
+/* comparison table */
+#acc-lp .cmpw{margin-top:44px;overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+#acc-lp .cmp{width:100%;min-width:760px;border-collapse:collapse;font-size:15px}
+#acc-lp .cmp th,#acc-lp .cmp td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#acc-lp .cmp tr:last-child td{border-bottom:0}
+#acc-lp .cmp thead th{font:800 15px Montserrat,sans-serif;color:#cbd5e1;background:#0c1729}
+#acc-lp .cmp td:first-child{color:var(--mut);font-weight:600;width:22%}
+#acc-lp .cmp td{color:#cbd5e1}
+#acc-lp .cmp .us{background:rgba(245,158,11,.08);color:#fff;font-weight:600;border-left:1px solid rgba(245,158,11,.4);border-right:1px solid rgba(245,158,11,.4)}
+#acc-lp .cmp thead .us{background:var(--gold);color:#111}
+#acc-lp .cmp .us:before{content:"✓ ";color:var(--gold);font-weight:800}
+#acc-lp .cmp thead .us:before{content:""}
 
 /* human x AI */
 #acc-lp .hxai{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -89,30 +156,15 @@
 #acc-lp .split ul{color:var(--mut);font-size:14px;margin-top:8px}#acc-lp .split li{padding:3px 0}
 #acc-lp .h3h{color:var(--gold)}#acc-lp .h3a{color:var(--blue2)}
 
-/* calculator */
-#acc-lp .calc{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:44px}
-#acc-lp .calc .in{padding:clamp(24px,3vw,40px)}
-#acc-lp .calc .out{padding:clamp(24px,3vw,40px);background:linear-gradient(160deg,rgba(37,99,235,.25),rgba(245,158,11,.12));display:flex;flex-direction:column;justify-content:center}
-#acc-lp .field{margin-bottom:28px}
-#acc-lp .field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:10px;color:var(--txt);font-size:15px}
-#acc-lp .field label b{color:var(--gold);font-family:Montserrat,sans-serif;white-space:nowrap}
-#acc-lp input[type=range]{width:100%;accent-color:var(--gold);height:6px;background:transparent;border:0;box-shadow:none}
-#acc-lp .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(148,163,184,.25);color:#cbd5e1;margin:0}
-#acc-lp .save{font:800 clamp(40px,5vw,64px)/1 Montserrat,sans-serif;margin:18px 0 4px}
-#acc-lp .note{color:var(--mut);font-size:12px;margin-top:14px}
-
-/* compare */
-#acc-lp .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
-#acc-lp .compare h3{font-size:19px}
-#acc-lp .compare ul{margin-top:12px}
-#acc-lp .compare li{padding:9px 0 9px 32px;position:relative;color:#cbd5e1}
-#acc-lp .no li:before{content:"✕";position:absolute;left:0;color:#f87171;font-weight:800}
-#acc-lp .yes li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-#acc-lp .hl{border-color:rgba(245,158,11,.6);background:linear-gradient(180deg,rgba(245,158,11,.08),var(--card))}
-
-/* steps */
-#acc-lp .steps{grid-template-columns:repeat(3,1fr);counter-reset:s}
-#acc-lp .steps .card:before{counter-increment:s;content:"0" counter(s);font:800 34px/1.2 Montserrat,sans-serif;display:block;margin-bottom:8px;background:linear-gradient(90deg,var(--gold),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* offer */
+#acc-lp .offer{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(37,99,235,.18));border:1px solid rgba(245,158,11,.4);border-radius:28px;padding:clamp(28px,4vw,56px)}
+#acc-lp .gets{margin:22px 0 26px;display:grid;gap:12px}
+#acc-lp .gets li{display:flex;gap:14px;align-items:flex-start;color:#e2e8f0}
+#acc-lp .gets li i{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(245,158,11,.18);display:grid;place-items:center;font-style:normal}
+#acc-lp .gets b{display:block;color:#fff}
+#acc-lp .steps{display:grid;gap:14px;counter-reset:s}
+#acc-lp .steps .card{padding:20px 22px 20px 76px}
+#acc-lp .steps .card:before{counter-increment:s;content:"0" counter(s);position:absolute;left:22px;top:18px;font:800 28px/1.2 Montserrat,sans-serif;background:linear-gradient(90deg,var(--gold),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* faq */
 #acc-lp .faq{max-width:860px;margin:40px auto 0}
@@ -123,53 +175,68 @@
 #acc-lp details[open] summary:after{content:"–"}
 #acc-lp details p{color:var(--mut);padding-bottom:18px}
 
-/* final cta */
+/* final */
 #acc-lp .final{text-align:center;background:radial-gradient(700px 320px at 50% 0,rgba(37,99,235,.35),transparent 70%)}
-#acc-lp .final .btn{margin-top:22px;font-size:18px;padding:16px 30px}
-#acc-lp .disc{color:var(--mut);font-size:12px;margin-top:18px}
+#acc-lp .final h2{font-size:clamp(30px,3.6vw,50px)}
+#acc-lp .final .btn{margin-top:24px;font-size:18px;padding:17px 32px}
+#acc-lp .alt-c{margin-top:18px;color:var(--mut);font-size:15px}
+#acc-lp .alt-c a{color:var(--gold);font-weight:600}
+#acc-lp .disc{color:var(--mut);font-size:12px;margin-top:22px;opacity:.8}
 #acc-lp .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}#acc-lp .reveal.in{opacity:1;transform:none}
 
-/* fixed layer: slide-in drawer, edge tab, mobile bar */
+/* ---------- fixed layer ---------- */
 #acc-fx .scrim{position:fixed;inset:0;z-index:2147483000;background:rgba(3,8,20,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
 #acc-fx .scrim.open{opacity:1;pointer-events:auto}
 #acc-fx .drawer{position:fixed;top:0;right:0;z-index:2147483001;height:100%;height:100dvh;width:min(540px,100%);background:#fff;color:#0f172a;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s cubic-bezier(.16,1,.3,1);box-shadow:-30px 0 80px rgba(0,0,0,.5);visibility:hidden}
 #acc-fx .drawer.open{transform:none;visibility:visible}
 #acc-fx .drawer .fh{position:relative;padding-right:64px}
+#acc-fx .sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#acc-fx .sum:empty{display:none}
+#acc-fx .sum span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
 #acc-fx .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:.2s}
 #acc-fx .x:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
-#acc-fx .dbody{flex:1;position:relative;background:#f8fafc}
+#acc-fx .dbody{flex:1;position:relative;background:#fff}
 #acc-fx .dbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
-#acc-fx .loader{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#64748b;font-size:14px}
+#acc-fx .loader{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#64748b;font-size:14px;background:#fff}
 #acc-fx .spin{width:34px;height:34px;border-radius:50%;border:3px solid #e2e8f0;border-top-color:var(--gold);animation:acc-sp 1s linear infinite}
 @keyframes acc-sp{to{transform:rotate(360deg)}}
 #acc-fx .edge{position:fixed;right:0;top:50%;z-index:2147482000;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);background:var(--gold);color:#111;font:700 14px Inter,sans-serif;letter-spacing:.3px;padding:20px 11px;border:0;border-radius:0 12px 12px 0;cursor:pointer;box-shadow:0 10px 30px rgba(245,158,11,.35);transition:padding .2s,background .2s,opacity .3s}
 #acc-fx .edge:hover{background:var(--gold2);padding-right:16px}
 #acc-fx .mbar{display:none}
+#acc-fx .exit{position:fixed;right:24px;bottom:24px;z-index:2147482500;width:min(360px,calc(100% - 32px));background:#fff;color:#0f172a;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:22px 22px 18px;transform:translateY(140%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+#acc-fx .exit.on{transform:none}
+#acc-fx .exit h3{font:800 18px/1.3 Montserrat,sans-serif;margin:6px 0 6px;color:#0f172a}
+#acc-fx .exit p{font-size:14px;color:#475569;margin-bottom:14px}
+#acc-fx .exit .btn{width:100%}
+#acc-fx .exit .no{display:block;width:100%;margin-top:10px;background:none;border:0;color:#64748b;font-size:13px;cursor:pointer}
+#acc-fx .exit .xx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:20px;color:#94a3b8;cursor:pointer}
 html.acc-lock,html.acc-lock body{overflow:hidden!important}
 html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
 
 @media(max-width:1100px){
  #acc-lp .grid{grid-template-columns:repeat(2,1fr)}
+ #acc-lp .quotes{grid-template-columns:1fr}
 }
 @media(max-width:980px){
- #acc-lp .hxai,#acc-lp .calc,#acc-lp .compare{grid-template-columns:1fr}
- #acc-lp .steps{grid-template-columns:1fr}
- #acc-lp .hero{padding:32px 0 56px}
+ #acc-lp .hxai,#acc-lp .calc,#acc-lp .offer{grid-template-columns:1fr}
+ #acc-lp .hero{padding:28px 0 56px}
  #acc-lp .hero .wrap{display:flex;flex-direction:column;gap:0}
  #acc-lp .hero .wrap>div:first-child{display:contents}
- #acc-lp .form-card{order:1;margin:8px 0 26px}#acc-lp .checks{order:2}#acc-lp .mini{order:3;grid-template-columns:1fr 1fr}
+ #acc-lp .form-card{order:1;margin:6px 0 24px}#acc-lp .checks{order:2;margin-top:0}#acc-lp .hq{order:3}#acc-lp .mini{order:4;grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
- #acc-lp .grid,#acc-lp .split{grid-template-columns:1fr}
- #acc-lp h1{font-size:32px;letter-spacing:-1px;margin:14px 0 10px}
- #acc-lp .tag{font-size:12px}
+ #acc-lp .grid,#acc-lp .split,#acc-lp .checks{grid-template-columns:1fr}
+ #acc-lp h1{font-size:34px;letter-spacing:-1px;margin:14px 0 10px}
  #acc-lp .lead{font-size:16px}
+ #acc-lp .tag{font-size:11px;letter-spacing:.4px}
+ #acc-lp .pq{padding:18px 18px 20px}#acc-lp .chip-o{padding:11px 12px;font-size:14px}
  #acc-lp .final{padding-bottom:110px}
  #acc-fx .edge{display:none}
+ #acc-fx .exit{display:none}
  #acc-fx .drawer .fh{padding:18px 60px 16px 20px}#acc-fx .drawer .fh h2{font-size:19px}#acc-fx .drawer .fh p{display:none}#acc-fx .x{top:14px;right:14px}
  #acc-fx .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;padding:10px 14px;background:rgba(7,17,35,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
  #acc-fx .mbar.on{transform:none}
- #acc-fx .mbar .btn{width:100%;justify-content:center}
+ #acc-fx .mbar .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
  #acc-lp *,#acc-fx *{animation:none!important;transition:none!important}
@@ -179,72 +246,192 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
 
 <div id="acc-lp">
 
+<!-- 1. HERO -->
 <section class="hero">
  <canvas class="net" id="acc-net" aria-hidden="true"></canvas>
  <div class="wrap">
   <div>
-   <span class="tag"><span class="dot"></span>Human talent × AI tools · IST &amp; US time zones</span>
-   <h1>Your <span class="grad">AI-powered</span> virtual assistant, working in 48 hours.</h1>
-   <p class="lead">Hand off email, scheduling, bookkeeping, hiring and CRM work to a vetted, dedicated assistant. Get back 25+ hours a month without the cost of a full-time hire.</p>
+   <span class="tag"><span class="dot"></span>Real people · Smarter technology · Managed support</span>
+   <h1>Grow your business.<br><span class="grad">We'll handle the backend.</span></h1>
+   <p class="lead">Hire a <b>dedicated virtual assistant from $9/hour</b> and reclaim 25+ hours a month, without the overhead of a full-time employee.</p>
    <ul class="checks">
-    <li><b>Save up to 60%</b> vs. a full-time in-house hire</li>
-    <li><b>From $9/hour.</b> Pay only for the hours you use</li>
-    <li><b>No contracts, no penalties.</b> Add hours, swap roles or pause anytime</li>
-    <li><b>NDAs as standard</b>, with role-based access and encrypted file sharing</li>
+    <li>Get started in as little as 48 hours</li>
+    <li>Save up to 60% vs. a full-time hire*</li>
+    <li>Dedicated human assistants, enhanced by AI</li>
+    <li>Flexible hours, professionally managed</li>
    </ul>
+   <div class="hq">
+    <div class="av">SK</div>
+    <p>“Accoance has ramped up quickly to become an indispensable member of our team.”<span>Simon K., Effective Accounting, UK</span></p>
+   </div>
    <div class="mini">
-    <div><div class="num grad">25+</div><span>hours saved per client each month*</span></div>
-    <div><div class="num grad">60%</div><span>average saving vs. an in-house hire*</span></div>
-    <div><div class="num grad">48h</div><span>from sign-up to first task done*</span></div>
-    <div><div class="num grad">90%</div><span>client satisfaction score*</span></div>
+    <div><div class="num grad">$9/hr</div><span>starting rate</span></div>
+    <div><div class="num grad">48 hrs</div><span>to your first task done*</span></div>
+    <div><div class="num grad">60%</div><span>potential savings*</span></div>
+    <div><div class="num grad">25+</div><span>hours saved a month*</span></div>
    </div>
   </div>
 
   <div class="form-card" id="acc-start">
    <div class="fh">
-    <span class="pill">FREE CONSULTATION</span>
-    <h2>Tell us what to take off your plate</h2>
-    <p>Takes about 2 minutes. Most clients are matched within 24 hours.</p>
+    <span class="pill">FREE DELEGATION ASSESSMENT</span>
+    <h2>Find your virtual assistant</h2>
+    <p>Answer 2 quick questions. We'll recommend what to hand off and what you could save.</p>
    </div>
-   <div class="fb">
-    <ol class="next">
-     <li><b>Share your needs</b>Your details and the work you want to hand off</li>
-     <li><b>Get matched</b>With a vetted assistant, usually within 24 hours</li>
-     <li><b>Start delegating</b>No contracts, no penalties, from $9/hour</li>
-    </ol>
-    <a class="btn big acc-go" href="#get">Fill in your details <span class="arr">→</span></a>
-    <p class="small">🔒 Free and no obligation · NDAs as standard</p>
+   <div class="prog"><i id="acc-prog"></i></div>
+   <div class="pq">
+    <div class="pane on" data-pane="1">
+     <div class="stepn"><span>Step 1 of 2</span></div>
+     <div class="q">What do you need help with?</div>
+     <div class="chips" data-q="service">
+      <button type="button" class="chip-o" data-label="Admin &amp; scheduling" data-dd="Administrative VA"><span class="e">📅</span>Admin &amp; scheduling</button>
+      <button type="button" class="chip-o" data-label="Accounting &amp; bookkeeping" data-dd="Accounting Assitance"><span class="e">📒</span>Accounting &amp; bookkeeping</button>
+      <button type="button" class="chip-o" data-label="Recruitment" data-dd="Recruitment Support"><span class="e">🧲</span>Recruitment support</button>
+      <button type="button" class="chip-o" data-label="CRM &amp; operations" data-dd="CRM Migration &amp; Management"><span class="e">🔗</span>CRM &amp; operations</button>
+      <button type="button" class="chip-o" data-label="Marketing &amp; LinkedIn" data-dd="Email Marketing &amp; LinkedIn Management"><span class="e">✉️</span>Marketing &amp; LinkedIn</button>
+      <button type="button" class="chip-o" data-label="Not sure yet" data-dd=""><span class="e">🤔</span>Several / not sure yet</button>
+     </div>
+    </div>
+    <div class="pane" data-pane="2">
+     <div class="stepn"><span>Step 2 of 2</span><button type="button" id="acc-back">← Back</button></div>
+     <div class="q">How much support do you need each week?</div>
+     <div class="chips" data-q="hours">
+      <button type="button" class="chip-o" data-label="5–10 hrs/week" data-h="8"><span class="e">⏱️</span>5–10 hours</button>
+      <button type="button" class="chip-o" data-label="10–20 hrs/week" data-h="15"><span class="e">⏱️</span>10–20 hours</button>
+      <button type="button" class="chip-o" data-label="20–40 hrs/week" data-h="30"><span class="e">⏱️</span>20–40 hours</button>
+      <button type="button" class="chip-o" data-label="Help me decide" data-h=""><span class="e">💬</span>Help me decide</button>
+     </div>
+    </div>
+    <button type="button" class="skip acc-go" data-from="hero-skip">Prefer to skip? <u>Go straight to the form →</u></button>
+    <div class="safe"><span>🔒 Confidential</span><span>✓ Free</span><span>✓ No obligation</span></div>
    </div>
-   <div class="ff"><span>Prefer email?</span><a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></div>
   </div>
  </div>
 </section>
 
-<div class="tools"><div class="wrap">
- <span>Your assistant works inside the tools you already use:</span>
- <span class="chip">Zoho</span><span class="chip">HubSpot</span><span class="chip">QuickBooks</span><span class="chip">Xero</span><span class="chip">LinkedIn</span>
+<!-- 2. TRUST BAR -->
+<div class="trust"><div class="wrap">
+ <span><i>★</i> Trusted by founders, accounting firms &amp; consultancies</span>
+ <span><i>✓</i> QuickBooks &amp; Xero certified advisors</span>
+ <span><i>✓</i> NDAs as standard</span>
+ <span><i>✓</i> Dedicated delivery manager</span>
+ <span><i>✓</i> IST &amp; US time-zone coverage</span>
 </div></div>
 
+<!-- 3. PAIN POINTS -->
 <section class="sec">
  <div class="wrap">
   <div class="center reveal">
-   <div class="eyebrow">Services</div>
-   <h2>Delegate the work that's <span class="grad">slowing you down</span></h2>
-   <p class="sub">Hire one specialist or build a pod. Every assistant is vetted, dedicated to you and backed by a delivery manager.</p>
+   <div class="eyebrow">Sound familiar?</div>
+   <h2>You started a business, <span class="grad">not an admin job</span></h2>
+   <p class="sub">If any of these sound like your week, you're doing work someone else could be doing for you.</p>
+  </div>
+  <div class="grid pain reveal">
+   <div class="card"><div class="ic">📥</div><h3>Your inbox runs your day</h3><p>Hours go on email, scheduling and follow-ups instead of clients and growth.</p></div>
+   <div class="card"><div class="ic">🧾</div><h3>The books are always behind</h3><p>Invoices, receipts and reconciliations pile up until month-end.</p></div>
+   <div class="card"><div class="ic">🧑‍💼</div><h3>Hiring takes over your week</h3><p>Sourcing and screening candidates pulls you away from the work that pays.</p></div>
+   <div class="card"><div class="ic">📉</div><h3>Growth work keeps slipping</h3><p>CRM clean-up, campaigns and LinkedIn never get the time they need.</p></div>
+  </div>
+  <div class="bridge reveal">Every hour spent on these is an hour not spent growing your business. <b>Hand them off.</b><br>
+   <a class="btn acc-go" href="#get" data-from="pain">Find My Virtual Assistant <span class="arr">→</span></a></div>
+ </div>
+</section>
+
+<!-- 4. SERVICES -->
+<section class="sec alt">
+ <div class="wrap">
+  <div class="center reveal">
+   <div class="eyebrow">What you can delegate today</div>
+   <h2>Pick the work. <span class="grad">We'll match the assistant.</span></h2>
+   <p class="sub">Hire one specialist or build a pod. Every assistant is vetted, dedicated to you and backed by a delivery manager. Click a service to get started.</p>
   </div>
   <div class="grid reveal">
-   <div class="card"><div class="ic">📅</div><h3>Executive &amp; Admin VA</h3><p>Inbox, calendar, scheduling and the routine tasks that eat your day.</p></div>
-   <div class="card"><div class="ic">📒</div><h3>Accounting Assistant</h3><p>QuickBooks / Xero certified support for records, invoices and up-to-date books.</p></div>
-   <div class="card"><div class="ic">🧲</div><h3>Recruitment VA</h3><p>LinkedIn sourcing, screening and coordination through to final interviews.</p></div>
-   <div class="card"><div class="ic">🏠</div><h3>Real Estate VA</h3><p>Paperwork, listing admin and client follow-ups, handled for you.</p></div>
-   <div class="card"><div class="ic">🔗</div><h3>CRM Migration</h3><p>Zoho and HubSpot setup, migration and day-to-day management.</p></div>
-   <div class="card"><div class="ic">✉️</div><h3>Email &amp; LinkedIn</h3><p>Campaigns and profile management that keep your pipeline warm.</p></div>
-   <div class="card"><div class="ic">🎨</div><h3>Graphic Design</h3><p>Social media, branding and marketing materials on demand.</p></div>
-   <div class="card"><div class="ic">🌐</div><h3>Web &amp; Hosting</h3><p>Easy-to-navigate websites with secure, reliable hosting.</p></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Admin &amp; scheduling" data-dd="Administrative VA" data-from="svc"><div class="ic">📅</div><h3>Executive &amp; Admin VA</h3><p>Inbox, calendar, scheduling and the routine tasks that eat your day.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Accounting &amp; bookkeeping" data-dd="Accounting Assitance" data-from="svc"><div class="ic">📒</div><h3>Accounting Assistant</h3><p>QuickBooks / Xero certified support for records, invoices and up-to-date books.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Recruitment" data-dd="Recruitment Support" data-from="svc"><div class="ic">🧲</div><h3>Recruitment VA</h3><p>LinkedIn sourcing, screening and coordination through to final interviews.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Real estate support" data-dd="Administrative VA" data-from="svc"><div class="ic">🏠</div><h3>Real Estate VA</h3><p>Paperwork, listing admin and client follow-ups, handled for you.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="CRM &amp; operations" data-dd="CRM Migration &amp; Management" data-from="svc"><div class="ic">🔗</div><h3>CRM Migration</h3><p>Zoho and HubSpot setup, migration and day-to-day management.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Marketing &amp; LinkedIn" data-dd="Email Marketing &amp; LinkedIn Management" data-from="svc"><div class="ic">✉️</div><h3>Email &amp; LinkedIn</h3><p>Campaigns and profile management that keep your pipeline warm.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Graphic design" data-dd="Graphic Design" data-from="svc"><div class="ic">🎨</div><h3>Graphic Design</h3><p>Social media, branding and marketing materials on demand.</p><span class="go-l">Delegate this →</span></div>
+   <div class="card svc acc-go" role="button" tabindex="0" data-label="Web &amp; hosting" data-dd="Web Development" data-from="svc"><div class="ic">🌐</div><h3>Web &amp; Hosting</h3><p>Easy-to-navigate websites with secure, reliable hosting.</p><span class="go-l">Delegate this →</span></div>
   </div>
  </div>
 </section>
 
+<!-- 5. SAVINGS CALCULATOR -->
+<section class="sec">
+ <div class="wrap">
+  <div class="center reveal">
+   <div class="eyebrow">Savings calculator</div>
+   <h2>How much could <span class="grad">your business save?</span></h2>
+   <p class="sub">Move the sliders, then get a personalised savings proposal for your business.</p>
+  </div>
+  <div class="calc reveal">
+   <div class="in">
+    <div class="field"><label for="acc-hrs">Support you need per week <b id="acc-hv">20 hrs</b></label><input id="acc-hrs" type="range" min="5" max="40" step="1" value="20"></div>
+    <div class="field"><label for="acc-cost">In-house cost per hour (salary + overheads) <b id="acc-cv">$25</b></label><input id="acc-cost" type="range" min="12" max="60" step="1" value="25"></div>
+    <div class="row"><span>In-house, per month</span><b id="acc-inh">$2,165</b></div>
+    <div class="row"><span>Accoance, per month (from $9/hr)</span><b id="acc-acc">$779</b></div>
+    <div class="bars">
+     <div class="bar a"><span>In-house</span><div><i id="acc-ba" style="width:100%"></i></div></div>
+     <div class="bar b"><span>Accoance</span><div><i id="acc-bb" style="width:36%"></i></div></div>
+    </div>
+   </div>
+   <div class="out">
+    <div style="color:#cbd5e1">Your potential annual savings</div>
+    <div class="save grad" id="acc-sy">$16,627</div>
+    <div style="color:#cbd5e1"><b id="acc-sv">$1,386</b> a month</div>
+    <span class="pct" id="acc-pct">Reduce operational costs by 64%</span>
+    <a class="btn acc-go" href="#get" data-from="calc" id="acc-calc-cta" style="margin-top:24px;align-self:flex-start">Get My Personalised Savings Proposal <span class="arr">→</span></a>
+    <p class="note">Illustrative estimate based on 4.33 weeks a month and the advertised $9/hour starting rate. Actual pricing depends on the service and hours.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6. TESTIMONIALS -->
+<section class="sec alt">
+ <div class="wrap">
+  <div class="center reveal">
+   <div class="eyebrow">Client stories</div>
+   <h2>What clients say about <span class="grad">working with Accoance</span></h2>
+  </div>
+  <div class="quotes reveal">
+   <div class="card qt"><p>Accoance has ramped up quickly to become an indispensable member of our team. They are fast to respond, learns quickly, and adapts at lightning speed to the needs of our company. They're seamlessly integrated into our team and magically taken on lots of responsibilities, which has freed up our time to tackle other priorities that we were not able to get.</p>
+    <div class="who"><div class="av">SK</div><div><b>Simon K.</b><span>Effective Accounting, UK</span></div></div></div>
+   <div class="card qt"><p>Accoance Technologies was hired to provide support in all matters pertaining to the conference – preparation and distribution of marketing material, relationship management and coordination with the speakers and other critical matters. I was very happy with their professionalism, dedication and support for the entire event.</p>
+    <div class="who"><div class="av">JB</div><div><b>Dr. Jai Bansal</b><span>VP Education and Board Member</span></div></div></div>
+   <div class="card qt"><p>I sought the services of Khushal and his team to assist with some market mapping and contact generation which helped with the high workload I currently have. The service was efficient and quick. I would most certainly be utilizing their services again when needed.</p>
+    <div class="who"><div class="av">CM</div><div><b>Corrina Mckinnel</b><span>Founder, Mckinnel Associates</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. WHY ACCOANCE -->
+<section class="sec">
+ <div class="wrap">
+  <div class="center reveal">
+   <div class="eyebrow">Why Accoance</div>
+   <h2>Managed support beats <span class="grad">hiring or freelancing</span></h2>
+   <p class="sub">You get the reliability of a team member and the flexibility of a freelancer, with someone accountable for the results.</p>
+  </div>
+  <div class="cmpw reveal">
+   <table class="cmp">
+    <thead><tr><th></th><th>Hiring in-house</th><th>Freelance marketplace</th><th class="us">Accoance managed support</th></tr></thead>
+    <tbody>
+     <tr><td>Time to start</td><td>Weeks to months</td><td>Days of searching and interviews</td><td class="us">Matched in 24 hrs, working in 48 hrs</td></tr>
+     <tr><td>Cost</td><td>Salary, benefits, office and equipment</td><td>Varies widely by person</td><td class="us">From $9/hour, only for hours used</td></tr>
+     <tr><td>Commitment</td><td>Employment contract</td><td>Per project</td><td class="us">No long contracts, pause anytime</td></tr>
+     <tr><td>Oversight</td><td>You manage</td><td>You manage</td><td class="us">Dedicated delivery manager and weekly review</td></tr>
+     <tr><td>If it's not working</td><td>Start recruiting again</td><td>Start searching again</td><td class="us">Replaced within 48 hrs, no penalties</td></tr>
+     <tr><td>Data security</td><td>Your own policies</td><td>Varies by person</td><td class="us">NDAs, role-based access, encrypted sharing</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- 8. HUMAN x AI -->
 <section class="sec alt">
  <div class="wrap hxai">
   <div class="hx reveal" id="acc-hx">
@@ -263,123 +450,121 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
    </svg>
   </div>
   <div class="reveal">
-   <div class="eyebrow">Human × AI</div>
-   <h2>Human judgment.<br><span class="grad">AI speed.</span> One loop.</h2>
-   <p class="sub">You get a real, dedicated person who knows your business, working with modern AI tools to get through routine work faster.</p>
+   <div class="eyebrow">Real people, enhanced by AI</div>
+   <h2>A real person who knows your business. <span class="grad">AI that makes them faster.</span></h2>
+   <p class="sub">You're never handed a chatbot. Your dedicated assistant does the work and talks to you, using modern AI tools to get through routine tasks faster.</p>
    <div class="split">
     <div class="card"><h3 class="h3h">👤 Your assistant</h3><ul><li>Understands context and priorities</li><li>Talks to your clients and candidates</li><li>Makes the judgment calls</li></ul></div>
     <div class="card"><h3 class="h3a">⚙️ AI tools</h3><ul><li>Drafts, summarises and sorts</li><li>Speeds up data entry and research</li><li>Keeps repetitive work moving</li></ul></div>
    </div>
-   <a class="btn acc-go" href="#get">Get my assistant →</a>
+   <a class="btn acc-go" href="#get" data-from="ai">Find My Virtual Assistant <span class="arr">→</span></a>
   </div>
  </div>
 </section>
 
+<!-- 9. OFFER + HOW IT WORKS -->
 <section class="sec">
  <div class="wrap">
-  <div class="center reveal">
-   <div class="eyebrow">Savings calculator</div>
-   <h2>See what you could <span class="grad">save</span></h2>
-   <p class="sub">Move the sliders to compare an in-house hire with an Accoance assistant.</p>
-  </div>
-  <div class="calc reveal">
-   <div class="in">
-    <div class="field"><label for="acc-hrs">Support you need per week <b id="acc-hv">20 hrs</b></label><input id="acc-hrs" type="range" min="5" max="40" step="1" value="20"></div>
-    <div class="field"><label for="acc-cost">In-house cost per hour (salary + overheads) <b id="acc-cv">$25</b></label><input id="acc-cost" type="range" min="12" max="60" step="1" value="25"></div>
-    <div class="row"><span>In-house, per month</span><b id="acc-inh">$0</b></div>
-    <div class="row"><span>Accoance, per month (from $9/hr)</span><b id="acc-acc">$0</b></div>
+  <div class="offer reveal">
+   <div>
+    <div class="eyebrow">Free, no obligation</div>
+    <h2>Get your free <span class="grad">delegation assessment</span></h2>
+    <p class="sub" style="color:#cbd5e1">Tell us what's on your plate. We'll show you exactly what you can hand off and what it would cost.</p>
+    <ul class="gets">
+     <li><i>📋</i><div><b>Your delegation list</b>The tasks you can hand off this month</div></li>
+     <li><i>🎯</i><div><b>Your ideal assistant profile</b>The skills and hours that fit your workload</div></li>
+     <li><i>💰</i><div><b>Your personalised savings estimate</b>What you'd spend compared with hiring</div></li>
+    </ul>
+    <a class="btn acc-go" href="#get" data-from="offer">Claim My Free Assessment <span class="arr">→</span></a>
+    <p class="micro">Takes about 2 minutes. Most clients are matched within 24 hours.</p>
    </div>
-   <div class="out">
-    <div style="color:#cbd5e1">You could save up to</div>
-    <div class="save grad" id="acc-sv">$0</div>
-    <div style="color:#cbd5e1">per month · <b id="acc-sy">$0</b> per year</div>
-    <a class="btn acc-go" href="#get" style="margin-top:24px;align-self:flex-start">Claim these savings →</a>
-    <p class="note">Estimate only, based on 4.33 weeks a month and the $9/hour starting rate. Your rate depends on the role and hours.</p>
+   <div class="steps">
+    <div class="card"><h3>Answer a few questions</h3><p>Share your details and the work you want to hand off.</p></div>
+    <div class="card"><h3>Get your assessment</h3><p>We review your workload and recommend what to delegate first.</p></div>
+    <div class="card"><h3>Meet your assistant</h3><p>Matched with a vetted specialist, usually within 24 hours, working within 48.</p></div>
    </div>
   </div>
  </div>
 </section>
 
-<section class="sec alt">
- <div class="wrap">
-  <div class="center reveal">
-   <div class="eyebrow">Why Accoance</div>
-   <h2>The output of a hire, <span class="grad">without the overhead</span></h2>
-  </div>
-  <div class="compare reveal">
-   <div class="card"><h3>Hiring in-house</h3><ul class="no"><li>Weeks of recruiting and onboarding</li><li>Salary, benefits, office and equipment</li><li>Locked in, even when work slows down</li><li>You train, manage and cover absences</li></ul></div>
-   <div class="card hl"><h3>An Accoance assistant</h3><ul class="yes"><li>Matched within 24 hours, onboarded inside 48</li><li>Pay only for the hours you use, from $9/hour</li><li>Add hours, swap roles or pause when you need to</li><li>Delivery manager and weekly account review</li><li>Replace or scale your assistant within 48 hours, no penalties</li></ul></div>
-  </div>
- </div>
-</section>
-
-<section class="sec">
- <div class="wrap">
-  <div class="center reveal">
-   <div class="eyebrow">How it works</div>
-   <h2>From form to first task in <span class="grad">48 hours</span></h2>
-   <p class="sub">Built for founders, consultants, agencies, online stores and local businesses.</p>
-  </div>
-  <div class="grid steps reveal">
-   <div class="card"><h3>Tell us your needs</h3><p>Fill in the short form. It takes about two minutes.</p></div>
-   <div class="card"><h3>Meet your assistant</h3><p>We match you with a vetted specialist, usually within 24 hours.</p></div>
-   <div class="card"><h3>Delegate and grow</h3><p>Hand off tasks from day one and scale up as you go.</p></div>
-  </div>
- </div>
-</section>
-
+<!-- 10. FAQ -->
 <section class="sec alt">
  <div class="wrap">
   <div class="center reveal"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div>
   <div class="faq reveal">
-   <details open><summary>How quickly can I get started?</summary><p>Most clients are matched within 24 hours and fully onboarded inside 48 hours.</p></details>
+   <details open><summary>Will I work with a real person or an AI?</summary><p>A real, dedicated person. Your assistant uses AI tools to work faster, but a person does your work, communicates with you and makes the judgment calls.</p></details>
+   <details><summary>How quickly can I get started?</summary><p>Most clients are matched within 24 hours and fully onboarded inside 48 hours.</p></details>
    <details><summary>How much does it cost?</summary><p>Assistants start at $9/hour. You pay for the hours you use, and can add hours, swap roles or pause when you need to.</p></details>
-   <details><summary>Am I locked into a contract?</summary><p>No. There are no long contracts and no penalties. You can replace or scale your assistant within 48 hours.</p></details>
+   <details><summary>Am I locked into a contract?</summary><p>No. There are no long contracts and no penalties.</p></details>
+   <details><summary>What if my assistant isn't the right fit?</summary><p>We'll replace or scale your assistant within 48 hours, with no penalties. Your delivery manager also reviews your account every week.</p></details>
    <details><summary>Is my data safe?</summary><p>NDAs are standard. Assistants work with password managers, role-based access and encrypted file sharing, with quarterly access audits.</p></details>
    <details><summary>Which time zones do you cover?</summary><p>We staff across IST and US time zones, so work can happen during your day or overnight.</p></details>
   </div>
  </div>
 </section>
 
+<!-- 11. FINAL CTA -->
 <section class="sec final">
  <div class="wrap reveal">
-  <h2>Get your hours back, <span class="grad">starting this week</span>.</h2>
-  <p class="sub" style="margin:0 auto">Tell us what you need. We'll match you with the right assistant.</p>
-  <a class="btn acc-go" href="#get">Get my free consultation →</a>
-  <p class="disc">*Average figures reported by Accoance.</p>
+  <h2>Your business doesn't need another employee.<br><span class="grad">It needs Accoance.</span></h2>
+  <p class="sub" style="margin:0 auto">Dedicated people. Smarter technology. Lower operational costs.</p>
+  <a class="btn acc-go" href="#get" data-from="final">Find My Virtual Assistant <span class="arr">→</span></a>
+  <p class="alt-c">Prefer to talk? Call <a href="tel:+12542219998">+1 254 221 9998</a> or email <a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></p>
+  <p class="disc">*Average figures reported by Accoance. Savings figures are illustrative; actual pricing depends on the service and hours.</p>
  </div>
 </section>
 
 </div>
 
 <div id="acc-fx">
- <button class="edge acc-go" type="button">Free consultation</button>
+ <button class="edge acc-go" type="button" data-from="edge">Free assessment</button>
  <div class="scrim" id="acc-scrim"></div>
  <aside class="drawer" id="acc-drawer" role="dialog" aria-modal="true" aria-labelledby="acc-dt" aria-hidden="true">
   <div class="fh">
-   <span class="pill">FREE CONSULTATION</span>
-   <h2 id="acc-dt">Tell us what to take off your plate</h2>
-   <p>Takes about 2 minutes. Most clients are matched within 24 hours.</p>
+   <span class="pill">FREE DELEGATION ASSESSMENT</span>
+   <h2 id="acc-dt">Let's take work off your plate</h2>
+   <p>Free. Confidential. No obligation. Most clients are matched within 24 hours.</p>
+   <div class="sum" id="acc-sum"></div>
    <button class="x" id="acc-dx" type="button" aria-label="Close form">×</button>
   </div>
   <div class="dbody">
-   <div class="loader"><div class="spin"></div>Loading form…</div>
-   <iframe id="acc-zform" title="Contact Accoance"></iframe>
+   <div class="loader" id="acc-loader"><div class="spin"></div>Loading form…</div>
+   <iframe id="acc-zform" title="Find your virtual assistant – Accoance"></iframe>
   </div>
-  <div class="ff"><span>🔒 Your details stay private</span><span>Prefer email? <a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></span></div>
+  <div class="ff"><span>🔒 Your details stay private</span><span>Prefer to talk? <a href="tel:+12542219998">+1 254 221 9998</a></span></div>
  </aside>
- <div class="mbar" id="acc-mbar"><a class="btn acc-go" href="#get">Get a free consultation →</a></div>
+ <div class="exit" id="acc-exit" role="dialog" aria-label="Free savings proposal">
+  <button class="xx" type="button" aria-label="Close">×</button>
+  <span class="pill">BEFORE YOU GO</span>
+  <h3>Get a free savings proposal for your business</h3>
+  <p>See what you could hand off and save. Free, no obligation.</p>
+  <a class="btn acc-go" href="#get" data-from="exit">Get My Free Proposal <span class="arr">→</span></a>
+  <button class="no" type="button">No thanks</button>
+ </div>
+ <div class="mbar" id="acc-mbar"><a class="btn acc-go" href="#get" data-from="mbar">Find My Virtual Assistant <span class="arr">→</span></a></div>
 </div>
 
 <script>
 (function(){
- /* Zoho form: paste your public embed URL here (Zoho Forms → Share → Embed → iframe src) */
- var FORM_URL='https://forms.zoho.in/accoancetechnologiesprivateli1/form/ContactUs';
+ /* ================= SETTINGS ================= */
+ var CFG={
+  /* Zoho form (public link) */
+  FORM_URL:'https://forms.zohopublic.in/accoancetechnologiesprivateli1/form/ContactUs/formperma/uujwXz0qLbMASs7eEb-QqtNvV0eIJ1uquTi15OTN7FA',
+  /* Zoho field link names the page fills in for you.
+     "Dropdown" is your existing "I'm interested in" field.
+     To also capture the visitor's answers in Zoho CRM, add hidden fields to the form
+     and put their field link names here (leave '' to skip). */
+  FIELDS:{service:'Dropdown', hours:'', savings:'', source:''},
+  /* UTM parameters on the landing page URL are passed on to the form */
+  PASS_PARAMS:['utm_source','utm_medium','utm_campaign','utm_term','utm_content']
+ };
+ /* ============================================ */
 
  var $=function(id){return document.getElementById(id)};
  var root=$('acc-lp'),fx=$('acc-fx');
  if(!root||!fx)return;
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function track(ev,data){try{var o={event:ev};for(var k in data)o[k]=data[k];(window.dataLayer=window.dataLayer||[]).push(o);if(window.gtag)window.gtag('event',ev,data||{})}catch(e){}}
 
  /* keep fixed elements out of any transformed site container */
  if(fx.parentNode!==document.body)document.body.appendChild(fx);
@@ -392,15 +577,30 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
  }
  bleed();addEventListener('resize',bleed);addEventListener('load',bleed);
 
- /* slide-in form drawer */
- var drawer=$('acc-drawer'),scrim=$('acc-scrim'),frame=$('acc-zform'),dx=$('acc-dx'),lastFocus=null;
- frame.addEventListener('load',function(){drawer.querySelector('.loader').style.display='none'});
- function load(){if(!frame.getAttribute('src'))frame.setAttribute('src',FORM_URL)}
- function openForm(){
-  load();lastFocus=document.activeElement;
+ /* ---------- what the visitor has told us so far ---------- */
+ var sel={service:'',dd:'',hours:'',hlabel:'',savings:''};
+
+ /* ---------- slide-in form drawer ---------- */
+ var drawer=$('acc-drawer'),scrim=$('acc-scrim'),frame=$('acc-zform'),dx=$('acc-dx'),loader=$('acc-loader'),sum=$('acc-sum'),lastFocus=null,opened=false;
+ frame.addEventListener('load',function(){if(frame.getAttribute('src'))loader.style.display='none'});
+ function formUrl(){
+  var p=[],F=CFG.FIELDS,q=new URLSearchParams(location.search);
+  function add(k,v){if(k&&v)p.push(encodeURIComponent(k)+'='+encodeURIComponent(v))}
+  add(F.service,sel.dd);add(F.hours,sel.hlabel);add(F.savings,sel.savings);add(F.source,sel.from);
+  CFG.PASS_PARAMS.forEach(function(k){add(k,q.get(k))});
+  return CFG.FORM_URL+(p.length?(CFG.FORM_URL.indexOf('?')>-1?'&':'?')+p.join('&'):'');
+ }
+ function load(){var u=formUrl();if(frame.getAttribute('src')!==u){loader.style.display='';frame.setAttribute('src',u)}}
+ function renderSum(){
+  var s=[];if(sel.service)s.push('✓ '+sel.service);if(sel.hlabel)s.push('✓ '+sel.hlabel);if(sel.savings)s.push('✓ Est. saving '+sel.savings+'/month');
+  sum.innerHTML='';s.forEach(function(t){var e=document.createElement('span');e.textContent=t;sum.appendChild(e)});
+ }
+ function openForm(from){
+  sel.from=from||'';renderSum();load();lastFocus=document.activeElement;opened=true;hideExit();
   drawer.classList.add('open');scrim.classList.add('open');document.documentElement.classList.add('acc-lock');
   drawer.setAttribute('aria-hidden','false');setTimeout(function(){dx.focus({preventScroll:true})},reduce?0:350);
-  if(location.hash!=='#get')history.replaceState(null,'','#get');
+  if(location.hash!=='#get')history.replaceState(null,'',location.pathname+location.search+'#get');
+  track('acc_form_open',{cta:from||'',service:sel.service,hours:sel.hlabel});
  }
  function closeForm(){
   drawer.classList.remove('open');scrim.classList.remove('open');document.documentElement.classList.remove('acc-lock');
@@ -408,7 +608,14 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
   if(location.hash==='#get')history.replaceState(null,'',location.pathname+location.search);
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
  }
- document.querySelectorAll('.acc-go').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openForm()})});
+ function goHandler(el){return function(e){e.preventDefault();
+  if(el.dataset.dd!==undefined&&el.classList.contains('svc')){sel.dd=el.dataset.dd;sel.service=el.dataset.label}
+  if(el.id==='acc-calc-cta'){sel.savings=$('acc-sv').textContent;sel.hlabel=$('acc-hrs').value+' hrs/week'}
+  openForm(el.dataset.from||'cta')}}
+ document.querySelectorAll('.acc-go').forEach(function(el){
+  el.addEventListener('click',goHandler(el));
+  if(el.getAttribute('role')==='button')el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){goHandler(el)(e)}});
+ });
  dx.addEventListener('click',closeForm);scrim.addEventListener('click',closeForm);
  addEventListener('keydown',function(e){
   if(!drawer.classList.contains('open'))return;
@@ -417,26 +624,52 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  });
  /* ...#get in the URL opens the form straight away (for ads and emails) */
- if(location.hash==='#get')openForm();
+ if(location.hash==='#get')openForm('deeplink');
  /* warm the form up in the background so it appears instantly */
- setTimeout(load,2500);
+ setTimeout(function(){if(!frame.getAttribute('src'))load()},2500);
 
- /* mobile bar: only while scrolling through the landing page, after the hero card */
+ /* ---------- 2-step pre-qualifier in the hero ---------- */
+ var panes=root.querySelectorAll('.pq .pane'),prog=$('acc-prog');
+ function show(n){panes.forEach(function(p){p.classList.toggle('on',p.dataset.pane==n)});prog.style.width=(n==1?50:100)+'%'}
+ root.querySelectorAll('.chips[data-q=service] .chip-o').forEach(function(b){b.addEventListener('click',function(){
+  root.querySelectorAll('.chips[data-q=service] .chip-o').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  sel.service=b.dataset.label;sel.dd=b.dataset.dd;track('acc_prequal',{step:1,answer:sel.service});setTimeout(function(){show(2)},180)})});
+ root.querySelectorAll('.chips[data-q=hours] .chip-o').forEach(function(b){b.addEventListener('click',function(){
+  root.querySelectorAll('.chips[data-q=hours] .chip-o').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  sel.hlabel=b.dataset.label;sel.hours=b.dataset.h;
+  if(sel.hours){$('acc-hrs').value=sel.hours;calc()} /* personalise the calculator too */
+  track('acc_prequal',{step:2,answer:sel.hlabel});setTimeout(function(){openForm('prequal')},220)})});
+ $('acc-back').addEventListener('click',function(){show(1)});
+
+ /* ---------- mobile bar: only while scrolling the landing page, after the hero card ---------- */
  var mb=$('acc-mbar'),start=$('acc-start');
  function bar(){var s=start.getBoundingClientRect(),r=root.getBoundingClientRect();mb.classList.toggle('on',s.bottom<0&&r.bottom>innerHeight)}
  addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
 
- /* reveal on scroll */
+ /* ---------- exit-intent nudge (desktop, once per session) ---------- */
+ var ex=$('acc-exit'),armed=false;
+ function hideExit(){ex.classList.remove('on')}
+ setTimeout(function(){armed=true},8000);
+ document.addEventListener('mouseout',function(e){
+  if(!armed||opened||e.relatedTarget||e.clientY>10||innerWidth<=600)return;
+  try{if(sessionStorage.getItem('acc_exit'))return;sessionStorage.setItem('acc_exit','1')}catch(_){}
+  ex.classList.add('on');track('acc_exit_intent',{});
+ });
+ ex.querySelector('.xx').addEventListener('click',hideExit);ex.querySelector('.no').addEventListener('click',hideExit);
+
+ /* ---------- reveal on scroll ---------- */
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
  root.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
- /* savings calculator */
+ /* ---------- savings calculator ---------- */
  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
- function calc(){var h=+$('acc-hrs').value,c=+$('acc-cost').value,m=h*4.33,inh=m*c,acc=m*9,s=Math.max(0,inh-acc);
-  $('acc-hv').textContent=h+' hrs';$('acc-cv').textContent='$'+c;$('acc-inh').textContent=fmt(inh);$('acc-acc').textContent=fmt(acc);$('acc-sv').textContent=fmt(s);$('acc-sy').textContent=fmt(s*12)}
+ function calc(){var h=+$('acc-hrs').value,c=+$('acc-cost').value,m=h*4.33,inh=m*c,acc=m*9,s=Math.max(0,inh-acc),pct=inh?Math.round(s/inh*100):0;
+  $('acc-hv').textContent=h+' hrs';$('acc-cv').textContent='$'+c;$('acc-inh').textContent=fmt(inh);$('acc-acc').textContent=fmt(acc);
+  $('acc-sv').textContent=fmt(s);$('acc-sy').textContent=fmt(s*12);$('acc-pct').textContent='Reduce operational costs by '+pct+'%';
+  $('acc-bb').style.width=Math.max(4,Math.round(acc/inh*100))+'%'}
  $('acc-hrs').addEventListener('input',calc);$('acc-cost').addEventListener('input',calc);calc();
 
- /* hero network: nodes link to the cursor */
+ /* ---------- hero network: nodes link to the cursor ---------- */
  (function(){var cv=$('acc-net'),ctx=cv.getContext('2d'),hero=cv.parentElement,W=0,H=0,mouse={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2),N=[];
   for(var k=0;k<70;k++)N.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0012,vy:(Math.random()-.5)*.0012});
   function fit(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
@@ -454,7 +687,7 @@ html.acc-lock #acc-fx .edge{opacity:0;pointer-events:none}
    if(mouse.x>0){ctx.fillStyle='rgba(245,158,11,.9)';ctx.beginPath();ctx.arc(mouse.x,mouse.y,4,0,7);ctx.fill()}
    if(!reduce)requestAnimationFrame(f)})()})();
 
- /* human x AI loop: data flows between the two, faster on hover, tilts with the cursor */
+ /* ---------- human x AI loop ---------- */
  (function(){var path=$('acc-hpath'),L=path.getTotalLength(),g=$('acc-sparks'),hx=$('acc-hx'),svg=$('acc-hxsvg'),speed=1,t=0,dots=[];
   for(var i=0;i<14;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',9);g.appendChild(c);dots.push({c:c,o:i/14})}
   hx.addEventListener('mouseenter',function(){speed=3.5});

@@ -46,6 +46,12 @@ h2{font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-.8px;margin-
 .form-card iframe{width:100%;height:760px;border:0;display:block}
 .checks{list-style:none;margin-top:24px}.checks li{padding:8px 0 8px 32px;position:relative;color:var(--mut)}
 .checks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:42px;font-weight:800;color:var(--gold)}.stat span{color:var(--mut);font-size:14px}
+.g{color:var(--gold)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare .checks{margin-top:10px}
+.hl{border-color:rgba(243,166,38,.6);background:linear-gradient(180deg,rgba(243,166,38,.08),var(--card))}
+.x{list-style:none;margin-top:10px}.x li{padding:8px 0 8px 32px;position:relative;color:var(--mut)}.x li:before{content:"✕";position:absolute;left:0;color:#e0685a;font-weight:800}
+@media(max-width:860px){.stats,.compare{grid-template-columns:1fr 1fr}.compare{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
 @media(max-width:860px){.hero,.form-wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.logo-stage{order:-1}.logo-stage svg{max-width:260px}}
@@ -68,31 +74,53 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 
 <header class="hero">
  <div>
-  <span class="tag">Accoance Technologies</span>
-  <h1>Partners in growth, <span>infinitely</span> aligned.</h1>
-  <p class="lead">Tell us what you're building. Our team will get back to you with a clear plan — no fluff, no hard sell.</p>
-  <div class="cta"><a class="btn" href="#contact">Talk to our team →</a><a class="btn ghost" href="#how">How it works</a></div>
+  <span class="tag">Virtual assistants & back-office support · from $9/hour</span>
+  <h1>Virtual assistance that <span>scales</span> your business.</h1>
+  <p class="lead">Accoance matches you with vetted, dedicated assistants for admin, accounting, recruitment, marketing and tech, so you can stop doing busywork and get back to growing.</p>
+  <div class="cta"><a class="btn" href="#contact">Get a free consultation →</a><a class="btn ghost" href="#services">Explore services</a></div>
  </div>
  <div class="logo-stage" id="stage" title="Click me"><svg viewBox="0 0 1000 620"><use href="#mark"/></svg></div>
 </header>
 
-<section class="reveal">
- <h2>Why teams choose Accoance</h2>
- <p class="sub">A long-term partner, not a one-off vendor.</p>
+<section class="stats reveal">
+ <div class="stat"><b>25+</b><span>hours saved per client, per month*</span></div>
+ <div class="stat"><b>60%</b><span>average saving vs. a full-time in-house hire*</span></div>
+ <div class="stat"><b>48h</b><span>from sign-up to first task done*</span></div>
+ <div class="stat"><b>90%</b><span>client satisfaction score*</span></div>
+</section>
+
+<section id="services" class="reveal">
+ <h2>What we take off your plate</h2>
+ <p class="sub">Hire one specialist or build a pod. Everything below can start this week.</p>
  <div class="grid">
-  <div class="card"><div class="ic">⚡</div><h3>Fast response</h3><p>Share your requirements and hear back from a real person quickly.</p></div>
-  <div class="card"><div class="ic">🤝</div><h3>People first</h3><p>A dedicated point of contact who understands your business.</p></div>
-  <div class="card"><div class="ic">∞</div><h3>Built to last</h3><p>Solutions designed to scale with you, with ongoing support.</p></div>
+  <div class="card"><div class="ic">📅</div><h3>Executive & Admin VA</h3><p>Email, calendar, scheduling and the routine tasks that eat your day.</p></div>
+  <div class="card"><div class="ic">📒</div><h3>Accounting Assistant</h3><p>QuickBooks / Xero certified support for records, invoices and books that stay up to date.</p></div>
+  <div class="card"><div class="ic">🧲</div><h3>Recruitment VA</h3><p>LinkedIn sourcing, screening and coordination, right through to final interviews.</p></div>
+  <div class="card"><div class="ic">🏠</div><h3>Real Estate VA</h3><p>Paperwork, listings admin and client follow-ups handled for you.</p></div>
+  <div class="card"><div class="ic">🔗</div><h3>CRM Migration & Management</h3><p>Zoho and HubSpot setup, migration and day-to-day upkeep.</p></div>
+  <div class="card"><div class="ic">🎨</div><h3>Design & Web</h3><p>Graphics, website development and secure hosting under one roof.</p></div>
+  <div class="card"><div class="ic">✉️</div><h3>Email & LinkedIn Marketing</h3><p>Campaigns and profile management that keep your pipeline warm.</p></div>
+  <div class="card"><div class="ic">🌏</div><h3>IST & US time zones</h3><p>Assistants staffed to cover your working hours, or work through your night.</p></div>
+  <div class="card"><div class="ic">🔒</div><h3>Secure by default</h3><p>NDAs as standard, role-based access, password managers and encrypted file sharing.</p></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2>How we save you time <span class="g">and</span> money</h2>
+ <p class="sub">The cost of a full-time hire, without the overhead.</p>
+ <div class="compare">
+  <div class="card"><h3>In-house hire</h3><ul class="x"><li>Weeks of recruiting and onboarding</li><li>Salary, benefits, office and equipment</li><li>Locked in, even when work slows down</li><li>You manage, train and cover absences</li></ul></div>
+  <div class="card hl"><h3>Accoance assistant</h3><ul class="checks"><li>Matched within 24h, onboarded inside 48h</li><li>Pay only for hours you use, from $9/hour</li><li>No long contracts: add hours, swap roles or pause</li><li>A delivery manager and weekly account review</li><li>Replace or scale your assistant within 48 hours, no penalties</li></ul></div>
  </div>
 </section>
 
 <section id="how" class="reveal">
- <h2>Three simple steps</h2>
- <p class="sub">From first message to momentum.</p>
+ <h2>Up and running in three steps</h2>
+ <p class="sub">For founders, consultants, agencies, online stores and local businesses.</p>
  <div class="grid steps">
-  <div class="card"><h3>Reach out</h3><p>Fill in the short form below with your needs.</p></div>
-  <div class="card"><h3>Discovery call</h3><p>We understand your goals and constraints.</p></div>
-  <div class="card"><h3>Get your plan</h3><p>Receive a tailored proposal and timeline.</p></div>
+  <div class="card"><h3>Tell us your needs</h3><p>Fill in the short form below or book a free consultation.</p></div>
+  <div class="card"><h3>Meet your assistant</h3><p>We match you with a vetted specialist, usually within 24 hours.</p></div>
+  <div class="card"><h3>Delegate and grow</h3><p>Hand off tasks from day one and scale up as you go.</p></div>
  </div>
 </section>
 
@@ -101,14 +129,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
   <div>
    <span class="tag">Contact us</span>
    <h2>Let's start the conversation.</h2>
-   <p class="sub">It takes under two minutes.</p>
-   <ul class="checks"><li>No obligation</li><li>Your details stay private</li><li>Response from our team, not a bot</li></ul>
+   <p class="sub">Tell us what you want off your plate. We'll reply with a matched assistant and a plan.</p>
+   <ul class="checks"><li>Free consultation, no obligation</li><li>NDAs are standard</li><li>No contracts, no penalties</li></ul>
   </div>
   <div class="form-card">
    <iframe aria-label="Contact Us" src="https://forms.zoho.in/accoancetechnologiesprivateli1/form/ContactUs" loading="lazy"></iframe>
   </div>
  </div>
 </section>
+<p style="color:var(--mut);font-size:12px;margin-top:20px">*Figures as published on accoance.com.</p>
 </div>
 <footer>© <span id="y"></span> Accoance Technologies Pvt. Ltd. · <a href="https://accoance.com" style="color:var(--gold)">accoance.com</a></footer>
 

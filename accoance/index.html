@@ -50,15 +50,41 @@ h1{font-size:clamp(36px,4.6vw,58px);line-height:1.08;font-weight:800;letter-spac
 .mini span{display:block;color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.4}
 
 /* form */
-#get{scroll-margin-top:90px}
 .form-card{background:#fff;color:#0f172a;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);position:relative}
-.form-card.flash{animation:flash 1.2s}
-@keyframes flash{0%,100%{box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 0 rgba(245,158,11,0)}30%{box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 8px rgba(245,158,11,.7)}}
 .fh{background:linear-gradient(135deg,#0f172a,#13264a);color:#fff;padding:22px 26px}
 .fh h2{font-size:22px;margin:0 0 4px;letter-spacing:-.3px}
 .fh p{color:#cbd5e1;font-size:14px}
 .fh .pill{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.form-card iframe{width:100%;height:620px;border:0;display:block;background:#fff}
+.fb{padding:24px 26px 26px}
+.next{list-style:none;counter-reset:n;margin-bottom:22px}
+.next li{counter-increment:n;position:relative;padding:10px 0 10px 46px;color:#475569;font-size:14.5px;border-bottom:1px dashed #e2e8f0}
+.next li:last-child{border:0}
+.next li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f97316);color:#111;font:800 14px Montserrat;display:grid;place-items:center}
+.next b{display:block;color:#0f172a;font-size:15.5px}
+.btn.big{width:100%;justify-content:center;font-size:17px;padding:17px 24px}
+.btn.big .arr{transition:transform .2s}.btn.big:hover .arr{transform:translateX(4px)}
+.small{text-align:center;color:#64748b;font-size:13px;margin-top:12px}
+
+/* slide-in form drawer */
+.scrim{position:fixed;inset:0;z-index:99;background:rgba(3,8,20,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;z-index:100;height:100%;height:100dvh;width:min(540px,100%);background:#fff;color:#0f172a;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s cubic-bezier(.16,1,.3,1);box-shadow:-30px 0 80px rgba(0,0,0,.5);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .fh{position:relative;padding-right:64px}
+.drawer .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:.2s}
+.drawer .x:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
+.dbody{flex:1;position:relative;background:#f8fafc}
+.dbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.loader{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#64748b;font-size:14px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #e2e8f0;border-top-color:var(--gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.drawer .ff{position:relative}
+body.lock{overflow:hidden}
+
+/* edge tab that pulls the drawer out */
+.edge{position:fixed;right:0;top:50%;z-index:70;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);background:var(--gold);color:#111;font:700 14px Inter,sans-serif;letter-spacing:.3px;padding:20px 11px;border:0;border-radius:0 12px 12px 0;cursor:pointer;box-shadow:0 10px 30px rgba(245,158,11,.35);transition:padding .2s,background .2s}
+.edge:hover{background:var(--gold2);padding-right:16px}
+body.lock .edge{opacity:0;pointer-events:none}
 .ff{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 26px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0;background:#f8fafc}
 .ff a{color:var(--blue);font-weight:600;text-decoration:none}
 
@@ -129,8 +155,6 @@ details p{color:var(--mut);padding-bottom:18px}
 .final .btn{margin-top:22px;font-size:18px;padding:16px 30px}
 
 /* sticky ctas */
-.float{position:fixed;right:22px;bottom:22px;z-index:60;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}
-.float.on{opacity:1;transform:none;pointer-events:auto}
 .mbar{display:none}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 footer a{color:var(--gold)}
@@ -144,20 +168,20 @@ footer a{color:var(--gold)}
  .hero{padding-top:24px}
  .hero .wrap{display:flex;flex-direction:column;gap:0}
  .hero .wrap>div:first-child{display:contents}
- #get{order:1;margin:8px 0 26px}.checks{order:2}.mini{order:3;grid-template-columns:1fr 1fr}
+ #start{order:1;margin:8px 0 26px}.checks{order:2}.mini{order:3;grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
  .grid,.split{grid-template-columns:1fr}
  .bar{font-size:12.5px}.bar .long{display:none}.bar .short{display:inline}
  h1{font-size:32px;letter-spacing:-1px;margin:14px 0 10px}
  .tag{font-size:12px}
- .float{display:none}
+ .edge{display:none}
+ .drawer .fh{padding:18px 60px 16px 20px}.drawer .fh h2{font-size:19px}.drawer .fh p{display:none}.drawer .x{top:14px;right:14px}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px;background:rgba(7,17,35,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(100%);transition:.3s}
  .mbar.on{transform:none}
  .mbar .btn{width:100%;justify-content:center}
  nav .btn{display:none}
  .lead{font-size:16px}
- .form-card iframe{height:680px}
  body{padding-bottom:70px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
@@ -202,15 +226,22 @@ footer a{color:var(--gold)}
    </div>
   </div>
 
-  <div id="get" class="form-card">
+  <div id="start" class="form-card">
    <div class="fh">
     <span class="pill">FREE CONSULTATION</span>
     <h2>Tell us what to take off your plate</h2>
     <p>Takes about 2 minutes. Most clients are matched within 24 hours.</p>
    </div>
-   <!-- Replace src with your Zoho Forms public embed URL (Share → Embed → iframe) -->
-   <iframe id="zform" title="Contact Accoance" src="https://forms.zoho.in/accoancetechnologiesprivateli1/form/ContactUs"></iframe>
-   <div class="ff"><span>🔒 Your details stay private</span><span>Prefer email? <a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></span></div>
+   <div class="fb">
+    <ol class="next">
+     <li><b>Share your needs</b>Your details and the work you want to hand off</li>
+     <li><b>Get matched</b>With a vetted assistant, usually within 24 hours</li>
+     <li><b>Start delegating</b>No contracts, no penalties, from $9/hour</li>
+    </ol>
+    <a class="btn big go" href="#get">Fill in your details <span class="arr">→</span></a>
+    <p class="small">🔒 Free and no obligation · NDAs as standard</p>
+   </div>
+   <div class="ff"><span>Prefer email?</span><a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></div>
   </div>
  </div>
 </header>
@@ -347,22 +378,61 @@ footer a{color:var(--gold)}
 
 <footer>© <span id="y"></span> Accoance Technologies Pvt. Ltd. · <a href="https://accoance.com">accoance.com</a> · <a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></footer>
 
-<a class="btn float go" id="float" href="#get">Get my assistant →</a>
+<button class="edge go" type="button">Free consultation</button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="get" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
+ <div class="fh">
+  <span class="pill">FREE CONSULTATION</span>
+  <h2 id="dt">Tell us what to take off your plate</h2>
+  <p>Takes about 2 minutes. Most clients are matched within 24 hours.</p>
+  <button class="x" id="dx" type="button" aria-label="Close form">×</button>
+ </div>
+ <div class="dbody">
+  <div class="loader"><div class="spin"></div>Loading form…</div>
+  <iframe id="zform" title="Contact Accoance"></iframe>
+ </div>
+ <div class="ff"><span>🔒 Your details stay private</span><span>Prefer email? <a href="mailto:enquiries@accoance.com">enquiries@accoance.com</a></span></div>
+</aside>
 <div class="mbar" id="mbar"><a class="btn go" href="#get">Get a free consultation →</a></div>
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* every CTA jumps to the form and highlights it */
-const card=document.getElementById('get');
-document.querySelectorAll('.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
- card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
- card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash')}));
+/* Zoho form: paste your public embed URL here (Zoho Forms → Share → Embed → iframe src) */
+const FORM_URL='https://forms.zoho.in/accoancetechnologiesprivateli1/form/ContactUs';
 
-/* show floating CTAs only when the form is off-screen */
-const nav=document.getElementById('nav'),fl=document.getElementById('float'),mb=document.getElementById('mbar');
-new IntersectionObserver(([e])=>{fl.classList.toggle('on',!e.isIntersecting);mb.classList.toggle('on',!e.isIntersecting)},{threshold:.05}).observe(card);
+/* every CTA slides the form in from the right */
+const drawer=document.getElementById('get'),scrim=document.getElementById('scrim'),frame=document.getElementById('zform'),dx=document.getElementById('dx');
+let lastFocus=null;
+frame.addEventListener('load',()=>drawer.querySelector('.loader').style.display='none');
+function openForm(){
+ if(!frame.src)frame.src=FORM_URL;
+ lastFocus=document.activeElement;
+ drawer.classList.add('open');scrim.classList.add('open');document.body.classList.add('lock');
+ drawer.setAttribute('aria-hidden','false');setTimeout(()=>dx.focus({preventScroll:true}),reduce?0:350);
+ if(location.hash!=='#get')history.replaceState(null,'','#get');
+}
+function closeForm(){
+ drawer.classList.remove('open');scrim.classList.remove('open');document.body.classList.remove('lock');
+ drawer.setAttribute('aria-hidden','true');
+ if(location.hash==='#get')history.replaceState(null,'',location.pathname+location.search);
+ lastFocus&&lastFocus.focus&&lastFocus.focus();
+}
+document.querySelectorAll('.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openForm()}));
+dx.onclick=closeForm;scrim.onclick=closeForm;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeForm();
+ if(e.key==='Tab'&&drawer.classList.contains('open')){const f=[...drawer.querySelectorAll('button,a,iframe')];const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* deep link: accoance.com/...#get opens the form straight away (useful for ads and emails) */
+if(location.hash==='#get')openForm();
+/* warm up the form in the background so it appears instantly */
+setTimeout(()=>{if(!frame.src)frame.src=FORM_URL},2500);
+
+/* mobile: sticky CTA bar once the hero card is off-screen */
+const nav=document.getElementById('nav'),mb=document.getElementById('mbar');
+new IntersectionObserver(([e])=>mb.classList.toggle('on',!e.isIntersecting),{threshold:.05}).observe(document.getElementById('start'));
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
 
 /* reveal */

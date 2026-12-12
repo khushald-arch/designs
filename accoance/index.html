@@ -4,30 +4,36 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accoance — Let's Talk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d12;--card:#12161f;--line:#232a38;--txt:#e8ebf2;--mut:#9aa3b5;--gold:#F3A626;--gold2:#ffcf6e}
+:root{--bg:#071123;--card:#0f1b30;--line:#1e2c47;--txt:#eef2f8;--mut:#94a3b8;--gold:#F59E0B;--gold2:#fbbf24;--blue:#2563EB;--blue2:#60a5fa}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(243,166,38,.12),transparent 60%);pointer-events:none;z-index:0}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(37,99,235,.18),transparent 60%);pointer-events:none;z-index:0}
 .wrap{max-width:1180px;margin:auto;padding:0 24px;position:relative;z-index:1}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--txt);text-decoration:none}
 .brand svg{width:44px;height:44px}
-.btn{display:inline-block;background:var(--gold);color:#111;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;transition:.2s;box-shadow:0 8px 30px rgba(243,166,38,.25)}
+.btn{display:inline-block;background:var(--gold);color:#111;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;transition:.2s;box-shadow:0 8px 30px rgba(245,158,11,.25)}
 .btn:hover{transform:translateY(-2px);background:var(--gold2)}
+.btn.ghost:hover{border-color:var(--blue2);background:rgba(37,99,235,.15)}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:60px 0 80px}
-.tag{display:inline-block;color:var(--gold);border:1px solid rgba(243,166,38,.35);padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:20px}
+.tag{display:inline-block;color:var(--gold);border:1px solid rgba(245,158,11,.35);padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:20px}
+h1,h2,h3,.brand{font-family:Montserrat,sans-serif}
 h1{font-size:clamp(38px,5vw,62px);line-height:1.08;font-weight:800;letter-spacing:-1.5px}
-h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--blue2));-webkit-background-clip:text;color:transparent}
 .lead{color:var(--mut);font-size:18px;margin:22px 0 32px;max-width:540px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hx{position:relative;cursor:crosshair}#net{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px)}
+#hxsvg{position:relative;width:100%;transition:transform .3s;overflow:visible}
+.lbl{font:800 26px Montserrat,sans-serif;fill:var(--gold);text-anchor:middle;letter-spacing:4px}.lbl.b{fill:var(--blue2)}
+.hxcap{position:relative;text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
 .logo-stage{display:grid;place-items:center;cursor:pointer}
-.logo-stage svg{width:100%;max-width:440px;filter:drop-shadow(0 0 40px rgba(243,166,38,.35));transition:transform .3s}
+.logo-stage svg{width:100%;max-width:440px;filter:drop-shadow(0 0 40px rgba(245,158,11,.35));transition:transform .3s}
 #inf{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
-.head{transform-box:fill-box;transform-origin:center;animation:pop .6s 2s both, bob 3s 2.6s ease-in-out infinite}
-.head.r{animation-delay:2.2s,2.9s}
+.head{transform-box:fill-box;transform-origin:center;animation:pop .6s 0s both, bob 3s .6s ease-in-out infinite}
+.head.r{animation-delay:.2s,.9s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -37,8 +43,8 @@ h2{font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-.8px;margin-
 .sub{color:var(--mut);max-width:600px;margin-bottom:40px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
-.card:hover{border-color:rgba(243,166,38,.5);transform:translateY(-4px)}
-.ic{width:44px;height:44px;border-radius:12px;background:rgba(243,166,38,.12);color:var(--gold);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.ic{width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.15);color:var(--blue2);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
 .card h3{font-size:18px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px}
 .steps{counter-reset:s}.steps .card h3:before{counter-increment:s;content:"0" counter(s);color:var(--gold);margin-right:10px}
 .form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
@@ -47,14 +53,18 @@ h2{font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-.8px;margin-
 .checks{list-style:none;margin-top:24px}.checks li{padding:8px 0 8px 32px;position:relative;color:var(--mut)}
 .checks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat b{display:block;font-size:42px;font-weight:800;color:var(--gold)}.stat span{color:var(--mut);font-size:14px}
+.stat b{display:block;font-size:42px;font-weight:800;font-family:Montserrat;background:linear-gradient(90deg,var(--gold),var(--blue2));-webkit-background-clip:text;color:transparent}.stat span{color:var(--mut);font-size:14px}
 .g{color:var(--gold)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare .checks{margin-top:10px}
-.hl{border-color:rgba(243,166,38,.6);background:linear-gradient(180deg,rgba(243,166,38,.08),var(--card))}
+.hl{border-color:rgba(245,158,11,.6);background:linear-gradient(180deg,rgba(245,158,11,.08),var(--card))}
 .x{list-style:none;margin-top:10px}.x li{padding:8px 0 8px 32px;position:relative;color:var(--mut)}.x li:before{content:"✕";position:absolute;left:0;color:#e0685a;font-weight:800}
 @media(max-width:860px){.stats,.compare{grid-template-columns:1fr 1fr}.compare{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero,.form-wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.logo-stage{order:-1}.logo-stage svg{max-width:260px}}
+@media(max-width:860px){.hx{order:-1}.hero,.form-wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hx{position:relative;cursor:crosshair}#net{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px)}
+#hxsvg{position:relative;width:100%;transition:transform .3s;overflow:visible}
+.lbl{font:800 26px Montserrat,sans-serif;fill:var(--gold);text-anchor:middle;letter-spacing:4px}.lbl.b{fill:var(--blue2)}
+.hxcap{position:relative;text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+.logo-stage{order:-1}.logo-stage svg{max-width:260px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#inf{stroke-dashoffset:0}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -74,12 +84,28 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 
 <header class="hero">
  <div>
-  <span class="tag">Virtual assistants & back-office support · from $9/hour</span>
+  <span class="tag">Human expertise + AI efficiency · Virtual assistants & back-office support · from $9/hour</span>
   <h1>Virtual assistance that <span>scales</span> your business.</h1>
   <p class="lead">Accoance matches you with vetted, dedicated assistants for admin, accounting, recruitment, marketing and tech, so you can stop doing busywork and get back to growing.</p>
   <div class="cta"><a class="btn" href="#contact">Get a free consultation →</a><a class="btn ghost" href="#services">Explore services</a></div>
  </div>
- <div class="logo-stage" id="stage" title="Click me"><svg viewBox="0 0 1000 620"><use href="#mark"/></svg></div>
+ <div class="hx" id="hx">
+  <canvas id="net"></canvas>
+  <svg id="hxsvg" viewBox="0 0 1000 700">
+   <defs><linearGradient id="ha" x1="0" x2="1"><stop offset=".25" stop-color="#F59E0B"/><stop offset=".75" stop-color="#2563EB"/></linearGradient>
+   <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <g transform="translate(0,60)">
+    <path id="hpath" d="M480 330 C420 260 330 200 250 200 C140 200 60 300 60 400 C60 510 150 600 260 600 C360 600 430 520 500 410 C570 300 650 200 760 200 C870 200 950 290 950 400 C950 510 860 600 760 600 C670 600 590 530 530 460" fill="none" stroke="url(#ha)" stroke-width="80"/>
+    <circle class="head" cx="230" cy="90" r="78" fill="#F59E0B" filter="url(#glow)"/>
+    <g class="head r" filter="url(#glow)"><circle cx="780" cy="90" r="78" fill="#2563EB"/>
+     <g stroke="#dbeafe" stroke-width="6" fill="#dbeafe"><rect x="745" y="55" width="70" height="70" rx="14" fill="none"/><circle cx="765" cy="90" r="8"/><circle cx="795" cy="90" r="8"/>
+     <path d="M760 55v-18M800 55v-18M760 125v18M800 125v18M745 75h-18M745 105h-18M815 75h18M815 105h18"/></g></g>
+    <g id="sparks"></g>
+   </g>
+   <text x="230" y="40" class="lbl">HUMAN</text><text x="780" y="40" class="lbl b">AI</text>
+  </svg>
+  <p class="hxcap">Hover to connect: your expert assistant + AI tools, working as one.</p>
+ </div>
 </header>
 
 <section class="stats reveal">
@@ -144,9 +170,24 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
- const s=document.querySelector('.logo-stage svg'),r=s.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
- s.style.transform=`perspective(800px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
-document.getElementById('stage').onclick=function(){const p=document.querySelectorAll('#inf, .head');p.forEach(n=>{n.style.animation='none';n.offsetWidth;n.style.animation=''})};
+ const s=document.getElementById('hxsvg'),r=s.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
+ if(Math.abs(x)<1.5&&Math.abs(y)<1.5)s.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
+(()=>{const path=document.getElementById('hpath'),L=path.getTotalLength(),g=document.getElementById('sparks'),NS='http://www.w3.org/2000/svg';
+ const dots=[...Array(14)].map((_,i)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r',9);g.appendChild(c);return{c,o:i/14}});
+ let speed=1,t=0;const hx=document.getElementById('hx');hx.onmouseenter=()=>speed=3;hx.onmouseleave=()=>speed=1;
+ const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,mouse={x:-999,y:-999};
+ const N=[...Array(46)].map(()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0015,vy:(Math.random()-.5)*.0015}));
+ const fit=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight};fit();addEventListener('resize',fit);
+ hx.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});hx.addEventListener('pointerleave',()=>mouse={x:-999,y:-999});
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function f(){t+=.0016*speed;
+  dots.forEach(d=>{const u=(d.o+t)%1,p=path.getPointAtLength(u*L);d.c.setAttribute('cx',p.x);d.c.setAttribute('cy',p.y);d.c.setAttribute('fill',p.x<500?'#fde68a':'#bfdbfe')});
+  ctx.clearRect(0,0,W,H);N.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>1)n.vx*=-1;if(n.y<0||n.y>1)n.vy*=-1});
+  const P=N.map(n=>({x:n.x*W,y:n.y*H}));P.push(mouse);
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y),m=j==P.length-1?170:110;
+   if(d<m){ctx.strokeStyle=j==P.length-1?`rgba(245,158,11,${1-d/m})`:`rgba(96,165,250,${.35*(1-d/m)})`;ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.stroke()}}
+  P.slice(0,-1).forEach(p=>{ctx.fillStyle='rgba(96,165,250,.7)';ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()});
+  if(!red)requestAnimationFrame(f)})()})();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>

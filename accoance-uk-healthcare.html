@@ -1,0 +1,267 @@
+<title>Accoance for UK Practices</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: stacked full-width bands (one per Zoho section); hero splits copy and a "task board" card */
+:root{
+  --bg:#F5F7FC; --surface:#FFFFFF; --ink:#0E1630; --muted:#4F5B78; --line:#DCE3F0;
+  --brand:#0B1B3F; --brand-ink:#FFFFFF; --accent:#F5A623; --accent-soft:#FEF1DA; --blue:#2464E9; --blue-soft:#E4ECFD; --ok:#1F9D74;
+  --display:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
+  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
+  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+p{margin:0}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-block;font:700 1rem var(--display);padding:.85rem 1.4rem;border-radius:8px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{border-color:currentColor;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.2rem);padding-bottom:4.5rem}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.logo{font:800 1.5rem var(--display);letter-spacing:.01em}
+.logo img{height:34px;width:auto;display:block}
+.lg-white{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-color{display:none}:root:not([data-theme="light"]) .lg-white{display:block}}
+:root[data-theme="dark"] .lg-color{display:none}:root[data-theme="dark"] .lg-white{display:block}
+.on-dark .lg-color{display:none!important}.on-dark .lg-white{display:block!important}
+.board header img{height:20px}
+.contact-logo{height:40px;margin-top:1.8rem}
+.btn-accent{background:var(--accent);color:#0E1630}
+.svc .k,.steps div::before{color:var(--blue)}
+.steps div::before{background:var(--blue-soft)}
+.tag{background:var(--blue-soft);color:var(--blue)}
+
+.links{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.95rem}
+.links a{color:inherit;opacity:.85;text-decoration:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:800;margin-block:.9rem 1.2rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.15rem;opacity:.9;max-width:33em}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.price{margin-top:1.4rem;font-size:.95rem;opacity:.85}
+.price b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+
+.board{background:var(--surface);color:var(--ink);border-radius:12px;padding:1.3rem;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);display:grid;gap:.6rem}
+.board header .logo img{height:22px}
+.board header{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.task:last-child{border:0}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ok);display:grid;place-items:center}
+.done .dot{background:var(--ok)}
+.done .dot::after{content:"";width:6px;height:3px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.done .t{color:var(--muted);text-decoration:line-through}
+.tag{font-size:.72rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.board footer{font-size:.82rem;color:var(--muted);padding-top:.3rem}
+
+section{padding-block:4.5rem}
+.head{display:grid;gap:.6rem;max-width:42rem;margin-bottom:2.5rem}
+.head p{color:var(--muted)}
+
+.stats{background:var(--surface);border-bottom:1px solid var(--line);padding-block:2.5rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat b{display:block;font:800 2.3rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.95rem}
+
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.svc article{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem;display:grid;gap:.5rem;align-content:start}
+.svc h3{font-size:1.05rem}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc .k{font:700 .75rem var(--display);color:var(--accent);letter-spacing:.08em}
+
+.why{background:var(--brand);color:var(--brand-ink)}
+.why .head p{color:inherit;opacity:.8}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.why-grid div{border-top:2px solid var(--accent);padding-top:1rem;display:grid;gap:.4rem}
+.why-grid p{opacity:.82;font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:s}
+.steps div{display:grid;gap:.4rem}
+.steps div::before{counter-increment:s;content:counter(s);font:800 1rem var(--display);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.steps p{color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+.contact{display:grid;gap:.8rem;margin-top:1.5rem}
+.contact div{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem;font-size:.95rem}
+.contact span{color:var(--muted)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.8rem;display:grid;gap:1rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.88rem}
+input,select,textarea{font:inherit;font-weight:400;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form .btn{border:0;width:100%}
+.ok{color:var(--muted);font-size:.88rem}
+
+footer.site{background:var(--brand);color:#fff;align-items:center;padding-block:2rem;font-size:.9rem}
+footer.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.85}
+
+@media (max-width:920px){.hero-grid,.split{grid-template-columns:1fr}.svc,.why-grid,.stat-row{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:540px){.svc,.why-grid,.stat-row,.f2{grid-template-columns:1fr}.links{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.4rem .9rem;font-size:.92rem}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.pains div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.2rem;display:grid;gap:.3rem}
+.pains b{font-family:var(--display)}
+.pains p{color:var(--muted);font-size:.93rem}
+.ph{background:var(--accent-soft);border-radius:3px;padding:0 .2em}
+.small{font-size:.85rem;color:var(--muted);margin-top:1.5rem}
+.why .small{color:inherit;opacity:.7}
+@media (max-width:920px){.pains{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo on-dark"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></div>
+      <div class="links"><a href="#who">Who it's for</a><a href="#services">What we take off you</a><a href="#how">How it works</a></div>
+      <a class="btn btn-ghost" href="#book">Book a free call</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">For one- and two-person healthcare practices in the UK</p>
+        <h1>You see the patients. <em>We handle the admin.</em></h1>
+        <p class="lead">A dedicated virtual assistant for private GPs, locums, dentists, physios, therapists and other small practices. Bookings, inbox, invoices and insurer paperwork, done in your UK working hours.</p>
+        <div class="ctas">
+          <a class="btn btn-accent" href="#book">Book a free 20-minute call</a>
+          <a class="btn btn-ghost" href="#services">See what you can hand over</a>
+        </div>
+        <p class="price">Part-time support from <b class="ph">[£X]/hour</b> · no long contracts</p>
+      </div>
+      <div class="board" aria-label="Example of a morning's delegated tasks">
+        <header><span class="logo"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></span><span>Monday · Example</span></header>
+        <div class="task done"><span class="dot"></span><span class="t">Confirm tomorrow's 14 appointments by text</span><span class="tag">Bookings</span></div>
+        <div class="task done"><span class="dot"></span><span class="t">Chase 3 unpaid insurer invoices</span><span class="tag">Billing</span></div>
+        <div class="task done"><span class="dot"></span><span class="t">Reply to 22 new patient enquiries</span><span class="tag">Inbox</span></div>
+        <div class="task"><span class="dot"></span><span class="t">Send last week's locum timesheets to the agency</span><span class="tag">Admin</span></div>
+        <div class="task"><span class="dot"></span><span class="t">Update policy index for inspection folder</span><span class="tag">Compliance</span></div>
+        <footer>Non-clinical support only · works your UK hours</footer>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="who">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Who it's for</p>
+        <h2>Built for practices too small for a practice manager</h2>
+        <p>If it's just you, or you and one colleague, the admin lands on your evenings. Hand it to an assistant who works only for you.</p>
+      </div>
+      <div class="chips">
+        <span>Private GPs</span><span>Locum doctors</span><span>Consultants in private practice</span><span>Dentists</span><span>Physiotherapists</span><span>Psychologists &amp; therapists</span><span>Osteopaths &amp; chiropractors</span><span>Nurse practitioners</span><span>Aesthetic clinics</span><span>Independent pharmacists</span><span>Opticians</span><span>NHS contractors &amp; suppliers</span>
+      </div>
+      <div class="pains">
+        <div><b>Admin after clinic</b><p>Two hours of emails, bookings and paperwork after every clinic day.</p></div>
+        <div><b>Money left unchased</b><p>Insurer claims, self-pay invoices and locum timesheets that slip.</p></div>
+        <div><b>Patients waiting for replies</b><p>Enquiries sit in the inbox while you're with patients.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Accoance in numbers">
+    <div class="wrap stat-row">
+      <div class="stat"><b>25+</b><span>Hours saved per client each month, on average</span></div>
+      <div class="stat"><b>60%</b><span>Average cost saving vs. a full-time in-house hire</span></div>
+      <div class="stat"><b>48h</b><span>Average time from sign-up to first task completed</span></div>
+      <div class="stat"><b>200+</b><span>Active client accounts across US, UK, EU and APAC</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we take off you</p>
+        <h2>The non-clinical work that fills your evenings</h2>
+        <p>Your assistant works in your tools and follows your processes. Clinical decisions always stay with you.</p>
+      </div>
+      <div class="svc">
+        <article><span class="k">BOOKINGS</span><h3>Diary &amp; appointments</h3><p>Booking, reminders, rescheduling and cancellations.</p></article>
+        <article><span class="k">INBOX</span><h3>Email &amp; enquiries</h3><p>Patient and referrer enquiries answered with your templates.</p></article>
+        <article><span class="k">BILLING</span><h3>Invoices &amp; insurer claims</h3><p>Self-pay invoices, insurer billing and payment chasing.</p></article>
+        <article><span class="k">ACCOUNTS</span><h3>Bookkeeping support</h3><p>Receipts, expenses and records ready for your accountant.</p></article>
+        <article><span class="k">LOCUM</span><h3>Locum &amp; sessional admin</h3><p>Timesheets, shift confirmations and agency paperwork.</p></article>
+        <article><span class="k">COMPLIANCE</span><h3>Paperwork &amp; renewals</h3><p>Policy folders, renewal dates and document tracking.</p></article>
+        <article><span class="k">GROWTH</span><h3>Website &amp; social</h3><p>Practice website updates, LinkedIn and simple social posts.</p></article>
+        <article><span class="k">SYSTEMS</span><h3>CRM &amp; patient lists</h3><p>Zoho or HubSpot set up for referrers and follow-ups.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Why small practices choose Accoance</p>
+        <h2>One assistant who knows your practice</h2>
+        <p>Full-time, trained specialists. Not a rotating pool of freelancers.</p>
+      </div>
+      <div class="why-grid">
+        <div><h3>Dedicated to you</h3><p>The same assistant every day, for the hours you book.</p></div>
+        <div><h3>Your UK hours</h3><p>Cover for your clinic days, in your time zone.</p></div>
+        <div><h3>Patient data, your rules</h3><p>We set access around your data protection and clinical system policies.</p></div>
+        <div><h3>No lock-in</h3><p>Replace or scale your assistant within 48 hours, no penalties.</p></div>
+      </div>
+      <p class="small">Accoance provides non-clinical administrative support only.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">How it works</p><h2>From first call to first task in about 48 hours</h2></div>
+      <div class="steps">
+        <div><h3>Book a free call</h3><p>Tell us about your practice, your tools and the hours you need covered.</p></div>
+        <div><h3>Meet your assistant</h3><p>We match you with a specialist and agree access and data handling with you.</p></div>
+        <div><h3>Get your evenings back</h3><p>Hand over admin from day one. Add hours when the practice grows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <p class="eyebrow">Get started</p>
+          <h2>Book a free 20-minute call</h2>
+          <p>We'll look at where your admin time goes and suggest the hours and tasks to start with.</p>
+        </div>
+        <div class="contact">
+          <div><span>Email</span><b>enquiries@accoance.com</b></div>
+          <div><span>Phone</span><b class="ph">[UK phone number]</b></div>
+        </div>
+        <div class="logo contact-logo"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></div>
+      </div>
+      <form id="lead">
+        <div class="f2">
+          <label for="name">Full name<input id="name" required placeholder="Dr Jane Smith"></label>
+          <label for="practice">Practice name<input id="practice" placeholder="Smith Physio Clinic"></label>
+        </div>
+        <div class="f2">
+          <label for="email">Email<input id="email" type="email" required placeholder="you@practice.co.uk"></label>
+          <label for="phone">Phone<input id="phone" type="tel" placeholder="07700 900000"></label>
+        </div>
+        <div class="f2">
+          <label for="type">Type of practice<select id="type"><option>Private GP</option><option>Locum doctor</option><option>Consultant (private practice)</option><option>Dentist</option><option>Physiotherapist</option><option>Psychologist / therapist</option><option>Other healthcare</option></select></label>
+          <label for="size">Team size<select id="size"><option>Just me</option><option>Two of us</option><option>3–5 people</option></select></label>
+        </div>
+        <label for="hours">Hours of help per week<select id="hours"><option>Under 10</option><option>10–20</option><option>20+</option><option>Not sure yet</option></select></label>
+        <label for="msg">What takes up most of your admin time?<textarea id="msg" rows="3" placeholder="e.g. bookings, insurer invoices, emails"></textarea></label>
+        <button class="btn btn-accent" type="submit">Book my free call</button>
+        <p class="ok" id="ok">We reply within one working day.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><span class="logo on-dark"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></span><span>© 2026 Accoance · Accomplished Assistance</span><span>Admin support for UK healthcare practices</span></div>
+</footer>
+
+<script>
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. This mockup does not send data; connect the form to Zoho Forms or Zoho CRM.';});
+</script>

@@ -114,6 +114,8 @@ footer.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .small{font-size:.85rem;color:var(--muted);margin-top:1.5rem}
 .why .small{color:inherit;opacity:.7}
 @media (max-width:920px){.pains{grid-template-columns:1fr}}
+.zf{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2rem;display:grid;gap:1rem;justify-items:start}
+.zf p{color:var(--muted)}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -228,33 +230,16 @@ footer.site .wrap{display:flex;align-items:center;justify-content:space-between;
         </div>
         <div class="contact">
           <div><span>Email</span><b>enquiries@accoance.com</b></div>
-          <div><span>Phone</span><b class="ph">[UK phone number]</b></div>
         </div>
-        <div class="logo contact-logo"><img class="lg-color" src="accoance-assets/logo-color.png" alt="Accoance"><img class="lg-white" src="accoance-assets/logo-white.png" alt="Accoance"></div>
       </div>
-      <form id="lead">
-        <div class="f2">
-          <label for="name">Full name<input id="name" required placeholder="Dr Jane Smith"></label>
-          <label for="practice">Practice name<input id="practice" placeholder="Smith Physio Clinic"></label>
-        </div>
-        <div class="f2">
-          <label for="email">Email<input id="email" type="email" required placeholder="you@practice.co.uk"></label>
-          <label for="phone">Phone<input id="phone" type="tel" placeholder="07700 900000"></label>
-        </div>
-        <div class="f2">
-          <label for="type">Type of practice<select id="type"><option>Private GP</option><option>Locum doctor</option><option>Consultant (private practice)</option><option>Dentist</option><option>Physiotherapist</option><option>Psychologist / therapist</option><option>Other healthcare</option></select></label>
-          <label for="size">Team size<select id="size"><option>Just me</option><option>Two of us</option><option>3–5 people</option></select></label>
-        </div>
-        <label for="hours">Hours of help per week<select id="hours"><option>Under 10</option><option>10–20</option><option>20+</option><option>Not sure yet</option></select></label>
-        <label for="msg">What takes up most of your admin time?<textarea id="msg" rows="3" placeholder="e.g. bookings, insurer invoices, emails"></textarea></label>
-        <button class="btn btn-accent" type="submit">Book my free call</button>
-        <p class="ok" id="ok">We reply within one working day.</p>
-      </form>
+      <div class="zf" id="lead">
+        <h3>Tell us about your practice</h3>
+        <p>Share your name, practice and what takes up your admin time. We reply within one working day.</p>
+        <a class="btn btn-accent" href="https://forms.zohopublic.in/accoancetechnologiesprivateli1/form/ContactUs/formperma/uujwXz0qLbMASs7eEb-QqtNvV0eIJ1uquTi15OTN7FA" target="_blank" rel="noopener">Open the booking form</a>
+        <p class="ok">Opens our secure Zoho form in a new tab.</p>
+      </div>
     </div>
   </section>
 </main>
 
 
-<script>
-document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. This mockup does not send data; connect the form to Zoho Forms or Zoho CRM.';});
-</script>

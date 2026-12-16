@@ -1,6 +1,6 @@
 <title>Accoance for UK Practices</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Nunito:wght@400;600;700&display=swap">
 <style>
 /* Layout: self-contained block for embedding inside accoance.com; every rule is scoped to .acc so the site's own styles can't recolour it */
 .acc{
@@ -104,6 +104,36 @@ body{background:#F5F7FC}
 
 @media (max-width:920px){.acc .hero-grid,.acc .split{grid-template-columns:1fr}.acc .svc,.acc .why-grid,.acc .stat-row{grid-template-columns:1fr 1fr}.acc .steps,.acc .pains{grid-template-columns:1fr}}
 @media (max-width:540px){.acc .svc,.acc .why-grid,.acc .stat-row{grid-template-columns:1fr}}
+
+/* accoance.com theme: purple primary, pill buttons, Open Sans headings, Nunito body, navy dark bands, light-blue alt sections */
+.acc{
+  --bg:#FFFFFF; --alt:#F1F8FE; --surface:#FFFFFF; --ink:#121212; --muted:#4A4F5C; --line:#E3E8F2;
+  --navy:#0B1C2D; --brand:#0B1C2D; --on-navy:#FFFFFF; --on-navy-muted:#C7CEDC;
+  --purple:#511CE6; --purple-soft:#EEE8FD; --accent:#511CE6; --accent-soft:#EEE8FD; --orange:#F5A623;
+  --blue:#511CE6; --blue-soft:#EEE8FD; --ok:#1F9D74;
+  --display:"Open Sans",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif; color-scheme:light;
+}
+
+.acc .btn{border-radius:50px;font-family:var(--body);font-weight:700}
+.acc .btn-accent{background:var(--purple);color:#FFFFFF}
+.acc .btn-accent:hover{background:#4314C8}
+.acc .btn-ghost{border-color:#FFFFFF;color:#FFFFFF;background:transparent}
+.acc .eyebrow{color:var(--purple);display:inline-grid;gap:.5rem}
+.acc .eyebrow::after{content:"";width:2.2rem;height:3px;background:var(--purple);border-radius:2px}
+.acc .hero .eyebrow,.acc .why .eyebrow{color:#FFFFFF}
+.acc .hero .eyebrow::after,.acc .why .eyebrow::after{background:var(--orange)}
+.acc h1,.acc h2,.acc h3{font-weight:700}
+.acc .hero h1 em{color:#FFFFFF;font-style:italic;font-weight:700}
+.acc .price b{color:#FFFFFF}
+.acc .stats{background:var(--purple);border:0}
+.acc .stat{border-left:1px solid rgba(255,255,255,.3);padding-left:1rem}
+.acc .stat b{color:#FFFFFF}
+.acc .stat span{color:#E4DCFB}
+.acc #services,.acc #who{background:var(--alt)}
+.acc .svc article,.acc .pains div{border:0;box-shadow:0 10px 30px -18px rgba(18,18,18,.25)}
+.acc .svc .k{display:inline-grid;place-items:center;justify-self:start;background:var(--purple);color:#FFFFFF;border-radius:8px;padding:.35rem .6rem;font-size:.7rem}
+.acc .why-grid div{border-top-color:var(--orange)}
+.acc .zf,.acc form{border:0;box-shadow:0 14px 40px -20px rgba(81,28,230,.35)}
 </style>
 <div class="acc">
 <section class="hero">

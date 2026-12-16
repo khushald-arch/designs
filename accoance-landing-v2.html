@@ -1,6 +1,6 @@
 <title>Accoance Virtual Assistants</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Nunito:wght@400;600;700&display=swap">
 <style>
 /* Layout: stacked full-width bands (one per Zoho section); hero splits copy and a "task board" card */
 :root{
@@ -8,12 +8,6 @@
   --brand:#0B1B3F; --brand-ink:#FFFFFF; --accent:#F5A623; --accent-soft:#FEF1DA; --blue:#2464E9; --blue-soft:#E4ECFD; --ok:#1F9D74;
   --display:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
-  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#080F24; --surface:#101A36; --ink:#E8ECF8; --muted:#A1ABC6; --line:#24315A;
-  --brand:#0B1B3F; --accent:#F7B23F; --accent-soft:#33280F; --blue:#6E9BFF; --blue-soft:#18264D; --ok:#3CC79A; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
@@ -29,9 +23,7 @@ p{margin:0}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
 .logo{font:800 1.5rem var(--display);letter-spacing:.01em}
 .logo img{height:34px;width:auto;display:block}
-.lg-white{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-color{display:none}:root:not([data-theme="light"]) .lg-white{display:block}}
-:root[data-theme="dark"] .lg-color{display:none}:root[data-theme="dark"] .lg-white{display:block}
+.logo .lg-white{display:none}
 .on-dark .lg-color{display:none!important}.on-dark .lg-white{display:block!important}
 .board header img{height:20px}
 .contact-logo{height:40px;margin-top:1.8rem}
@@ -104,6 +96,36 @@ footer.site .wrap{display:flex;align-items:center;justify-content:space-between;
 
 @media (max-width:920px){.hero-grid,.split{grid-template-columns:1fr}.svc,.why-grid,.stat-row{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
 @media (max-width:540px){.svc,.why-grid,.stat-row,.f2{grid-template-columns:1fr}.links{display:none}}
+
+/* accoance.com theme: purple primary, pill buttons, Open Sans headings, Nunito body, navy dark bands, light-blue alt sections */
+:root{
+  --bg:#FFFFFF; --alt:#F1F8FE; --surface:#FFFFFF; --ink:#121212; --muted:#4A4F5C; --line:#E3E8F2;
+  --navy:#0B1C2D; --brand:#0B1C2D; --on-navy:#FFFFFF; --on-navy-muted:#C7CEDC;
+  --purple:#511CE6; --purple-soft:#EEE8FD; --accent:#511CE6; --accent-soft:#EEE8FD; --orange:#F5A623;
+  --blue:#511CE6; --blue-soft:#EEE8FD; --ok:#1F9D74;
+  --display:"Open Sans",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif; color-scheme:light;
+}
+
+body .btn{border-radius:50px;font-family:var(--body);font-weight:700}
+body .btn-accent{background:var(--purple);color:#FFFFFF}
+body .btn-accent:hover{background:#4314C8}
+body .btn-ghost{border-color:#FFFFFF;color:#FFFFFF;background:transparent}
+body .eyebrow{color:var(--purple);display:inline-grid;gap:.5rem}
+body .eyebrow::after{content:"";width:2.2rem;height:3px;background:var(--purple);border-radius:2px}
+body .hero .eyebrow,body .why .eyebrow{color:#FFFFFF}
+body .hero .eyebrow::after,body .why .eyebrow::after{background:var(--orange)}
+body h1,body h2,body h3{font-weight:700}
+body .hero h1 em{color:#FFFFFF;font-style:italic;font-weight:700}
+body .price b{color:#FFFFFF}
+body .stats{background:var(--purple);border:0}
+body .stat{border-left:1px solid rgba(255,255,255,.3);padding-left:1rem}
+body .stat b{color:#FFFFFF}
+body .stat span{color:#E4DCFB}
+body #services,body #who{background:var(--alt)}
+body .svc article,body .pains div{border:0;box-shadow:0 10px 30px -18px rgba(18,18,18,.25)}
+body .svc .k{display:inline-grid;place-items:center;justify-self:start;background:var(--purple);color:#FFFFFF;border-radius:8px;padding:.35rem .6rem;font-size:.7rem}
+body .why-grid div{border-top-color:var(--orange)}
+body .zf,body form{border:0;box-shadow:0 14px 40px -20px rgba(81,28,230,.35)}
 </style>
 
 <header class="hero">
